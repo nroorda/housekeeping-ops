@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--clay:#C4714A;--clay-dark:#9E4F2E;--clay-light:#E8A882;--sand:#F2E8DC;--sand-mid:#E0D0BC;--sand-dark:#C9B89E;--bark:#2C1810;--bark-mid:#4A2E1E;--bark-light:#7A5040;--sage:#6B7C5E;--cream:#FAF6F0;--white:#FFFFFF;--shadow:rgba(44,24,16,0.12);--shadow-md:rgba(44,24,16,0.2);--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--radius:12px;--radius-sm:8px;--radius-pill:24px;--c-breakfast:#C4714A;--c-prep:#3D5230;--c-hk:#4A3A80;--c-check:#2A5C32}
+:root{--clay:#C4714A;--clay-dark:#9E4F2E;--clay-light:#E8A882;--sand:#F2E8DC;--sand-mid:#E0D0BC;--sand-dark:#C9B89E;--bark:#2C1810;--bark-mid:#4A2E1E;--bark-light:#7A5040;--sage:#6B7C5E;--cream:#FAF6F0;--white:#FFFFFF;--shadow:rgba(44,24,16,0.12);--shadow-md:rgba(44,24,16,0.2);--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--radius:12px;--radius-sm:8px;--radius-pill:24px;--c-prep:#3D5230;--c-hk:#4A3A80;--c-check:#2A5C32}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:var(--bark);overflow:hidden}
 #app{max-width:430px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--cream);position:relative;overflow:hidden;box-shadow:0 0 40px var(--shadow-md)}
@@ -27,8 +27,17 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 .topbar-inner{display:flex;align-items:center;gap:10px}
 .topbar-title{font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--white);flex:1;line-height:1.1}
 .topbar-sub{font-size:12px;color:var(--clay-light);margin-top:1px;font-weight:300}
-.back-btn,.hamburger-btn{background:rgba(255,255,255,0.1);border:none;cursor:pointer;color:var(--white);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s}
-.back-btn:active,.hamburger-btn:active{background:rgba(255,255,255,0.2)}
+.back-btn,.hamburger-btn,.icon-action-btn{background:rgba(255,255,255,0.1);border:none;cursor:pointer;color:var(--white);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s}
+.back-btn:active,.hamburger-btn:active,.icon-action-btn:active{background:rgba(255,255,255,0.2)}
+.icon-action-btn.confirm{background:rgba(74,160,100,0.3)}
+.icon-action-btn.confirm:active{background:rgba(74,160,100,0.6)}
+.icon-action-btn.cancel{background:rgba(200,80,80,0.25)}
+.icon-action-btn.cancel:active{background:rgba(200,80,80,0.5)}
+
+/* VIEW TOGGLE (whiteboard / rooms) */
+.view-toggle{display:flex;background:rgba(255,255,255,0.08);border-radius:var(--radius-pill);padding:3px;margin-left:auto;flex-shrink:0}
+.vt-btn{padding:5px 13px;border-radius:var(--radius-pill);border:none;background:transparent;color:rgba(255,255,255,0.6);font-size:12px;font-weight:500;font-family:var(--font-body);cursor:pointer;transition:all 0.15s;white-space:nowrap}
+.vt-btn.active{background:var(--clay);color:var(--white)}
 
 /* SIDE MENU */
 .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;display:none;opacity:0;transition:opacity 0.2s}
@@ -50,6 +59,41 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 .menu-avatar{width:34px;height:34px;border-radius:50%;background:var(--clay);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--white)}
 .menu-user-name{font-size:14px;color:var(--white);font-weight:500}
 .menu-user-role{font-size:11px;color:var(--clay-light)}
+
+/* ══ WHITEBOARD ══ */
+.wb-date{padding:10px 14px 8px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--bark-light);font-weight:500;border-bottom:1px solid var(--sand-mid);background:var(--cream)}
+.wb-columns{display:flex;gap:0;min-height:0}
+.wb-col{flex:1;border-right:2px solid var(--sand-mid);min-width:0}
+.wb-col:last-child{border-right:none}
+.wb-col-header{background:var(--bark);color:var(--white);padding:8px 10px;font-family:var(--font-display);font-size:14px;font-weight:500;text-align:center;letter-spacing:0.04em;display:flex;align-items:center;justify-content:center;gap:6px}
+.wb-col-subheader{background:var(--sand);display:grid;border-bottom:1px solid var(--sand-mid);padding:4px 2px}
+.wb-suites-sub{grid-template-columns:20px 1fr 18px 18px 18px}
+.wb-cabins-sub{grid-template-columns:1fr 18px 18px 18px}
+.wb-sh-cell{font-size:9px;text-align:center;color:var(--bark-light);font-weight:500;letter-spacing:0.04em;padding:2px 1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-sh-cell.left{text-align:left;padding-left:6px}
+
+.wb-room-row{display:grid;border-bottom:1px solid var(--sand-mid);align-items:center;min-height:38px}
+.wb-suites-row{grid-template-columns:20px 1fr 18px 18px 18px}
+.wb-cabins-row{grid-template-columns:1fr 18px 18px 18px}
+.wb-room-row:last-child{border-bottom:none}
+
+.wb-cell{padding:3px 2px;display:flex;align-items:center;justify-content:center}
+.wb-cell.name{justify-content:flex-start;padding-left:6px;flex-direction:column;align-items:flex-start}
+.wb-room-name{font-size:11px;font-weight:500;color:var(--bark);line-height:1.2}
+.wb-room-status{font-size:9px;color:var(--bark-light);margin-top:1px}
+
+/* whiteboard checkbox */
+.wb-check{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--sand-dark);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;background:var(--white);transition:all 0.15s;flex-shrink:0}
+.wb-check.done{background:var(--bark);border-color:var(--bark);color:var(--white)}
+.wb-check.done-ht{background:var(--clay);border-color:var(--clay);color:var(--white)}
+.wb-check.done-stripped{background:#E8EFE2;border-color:var(--c-prep);color:var(--c-prep)}
+.wb-check.done-clean{background:#EDE8F8;border-color:var(--c-hk);color:var(--c-hk)}
+.wb-check.done-audited{background:#E8F2EA;border-color:var(--c-check);color:var(--c-check)}
+
+/* vacant / hold rows muted */
+.wb-room-row.muted .wb-room-name{color:var(--sand-dark)}
+.wb-room-row.muted .wb-room-status{color:var(--sand-dark)}
+.wb-room-row.muted .wb-check{opacity:0.3;pointer-events:none}
 
 /* FILTER BAR */
 .filter-bar{background:var(--cream);border-bottom:1px solid var(--sand-mid);flex-shrink:0}
@@ -73,9 +117,7 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 .room-item{padding:13px 16px;border-bottom:1px solid var(--sand-mid);cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--cream);transition:background 0.12s}
 .room-item:active{background:var(--sand)}
 .room-type-badge{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-display);font-size:11px;font-weight:600;line-height:1.2;letter-spacing:0.04em;text-align:center}
-.badge-suite{background:#F5EDE4;color:var(--clay-dark)}
-.badge-cabin{background:#E8EFE2;color:#3D5230}
-.badge-house{background:#EDE8E0;color:var(--bark-mid)}
+.badge-suite{background:#F5EDE4;color:var(--clay-dark)}.badge-cabin{background:#E8EFE2;color:#3D5230}.badge-house{background:#EDE8E0;color:var(--bark-mid)}
 .room-info{flex:1;min-width:0}
 .room-name{font-size:15px;font-weight:500;color:var(--bark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .room-meta{display:flex;align-items:center;gap:7px;margin-top:3px;flex-wrap:wrap}
@@ -84,16 +126,11 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 .room-staff{font-size:12px;color:var(--bark-light)}
 .room-flags{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
 .flag{font-size:10px;padding:2px 7px;border-radius:var(--radius-pill);font-weight:500}
-.flag-hold{background:#FAE8C8;color:#7A4A00}
-.flag-special{background:#D8EDD8;color:#2A5020}
-.flag-dietary{background:#FDE8E8;color:#8B2020}
-.flag-request{background:#E8EAF8;color:#3A3880}
-.flag-vacated{background:#E8F2EA;color:#2A5C32}
+.flag-hold{background:#FAE8C8;color:#7A4A00}.flag-special{background:#D8EDD8;color:#2A5020}.flag-dietary{background:#FDE8E8;color:#8B2020}.flag-request{background:#E8EAF8;color:#3A3880}.flag-vacated{background:#E8F2EA;color:#2A5C32}
 
-/* PROGRESS ICONS */
+/* PROGRESS ICONS — no breakfast */
 .room-progress{display:flex;gap:4px;align-items:center;flex-shrink:0;margin-left:4px}
 .prog-icon{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--sand-dark);display:flex;align-items:center;justify-content:center;background:var(--cream);transition:all 0.2s;color:var(--sand-dark)}
-.prog-icon.done-breakfast{background:var(--c-breakfast);border-color:var(--c-breakfast);color:white}
 .prog-icon.done-prep{background:var(--c-prep);border-color:var(--c-prep);color:white}
 .prog-icon.done-hk{background:var(--c-hk);border-color:var(--c-hk);color:white}
 .prog-icon.done-check{background:var(--c-check);border-color:var(--c-check);color:white}
@@ -112,8 +149,6 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 .room-detail-meta{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
 .room-detail-type{font-size:12px;color:var(--bark-light);font-weight:300}
 .room-detail-staff{font-size:13px;color:var(--bark-light);margin-top:6px;display:flex;align-items:center;gap:5px}
-
-/* VACATED BUTTON */
 .vacated-btn{display:flex;align-items:center;justify-content:space-between;margin:14px 18px;padding:13px 16px;border-radius:var(--radius);border:1.5px solid var(--sand-dark);background:var(--cream);cursor:pointer;transition:all 0.2s}
 .vacated-btn.active{background:#E8F2EA;border-color:#2A5C32}
 .vacated-btn-label{font-size:15px;font-weight:500;color:var(--bark);display:flex;align-items:center;gap:8px}
@@ -130,8 +165,7 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 .section-sublabel{font-size:12px;color:var(--bark-light);margin-top:1px;font-weight:300}
 .section-indicators{display:flex;gap:4px;margin-top:3px}
 .sec-ind{font-size:10px;padding:1px 6px;border-radius:var(--radius-pill);font-weight:500}
-.sec-ind-diet{background:#FDE8E8;color:#8B2020}
-.sec-ind-req{background:#E8EAF8;color:#3A3880}
+.sec-ind-diet{background:#FDE8E8;color:#8B2020}.sec-ind-req{background:#E8EAF8;color:#3A3880}
 
 /* PAGE BODY */
 .page-body{padding:18px}
@@ -153,7 +187,7 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 .check-label{font-size:15px;color:var(--bark);flex:1;transition:color 0.15s}
 .section-divider{padding:9px 18px 7px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--bark-light);font-weight:500;background:var(--sand);border-top:1px solid var(--sand-mid);border-bottom:1px solid var(--sand-mid)}
 
-/* TOGGLE ROW */
+/* TOGGLE */
 .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--sand-mid);background:var(--cream)}
 .toggle-label{font-size:15px;font-weight:500;color:var(--bark)}
 .toggle-sub{font-size:12px;color:var(--bark-light);margin-top:1px}
@@ -163,74 +197,83 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 .toggle-track::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:white;border-radius:50%;transition:transform 0.2s;box-shadow:0 1px 3px var(--shadow-md)}
 .toggle-wrap input:checked+.toggle-track{background:var(--clay)}
 .toggle-wrap input:checked+.toggle-track::before{transform:translateX(20px)}
-
-/* MARK ALL */
 .mark-all-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 36px);margin:16px 18px;padding:12px;border:1.5px solid var(--clay);border-radius:var(--radius);background:transparent;color:var(--clay-dark);font-size:14px;font-weight:500;font-family:var(--font-body);cursor:pointer;transition:all 0.15s}
 .mark-all-btn:active{background:var(--clay);color:var(--white)}
-
-/* NOTES */
 .notes-wrap{padding:14px 18px 18px}
 .notes-area{width:100%;border:1px solid var(--sand-dark);border-radius:var(--radius);padding:11px 13px;font-size:14px;color:var(--bark);background:var(--cream);resize:none;font-family:var(--font-body);min-height:80px;outline:none;transition:border-color 0.15s;line-height:1.5}
 .notes-area:focus{border-color:var(--clay)}
 .notes-area::placeholder{color:var(--sand-dark)}
 .no-service-banner{margin:12px 18px;background:#FDEAEA;border-radius:var(--radius-sm);padding:11px 13px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#8B2020}
 
-/* MANAGER MENU SCREENS */
+/* MANAGER */
 .mgr-menu-grid{padding:16px}
 .mgr-card{background:var(--cream);border:1px solid var(--sand-mid);border-radius:var(--radius);padding:20px;margin-bottom:14px;cursor:pointer;display:flex;align-items:center;gap:16px;transition:all 0.15s;box-shadow:0 1px 4px var(--shadow)}
 .mgr-card:active{background:var(--sand)}
 .mgr-card-icon{width:48px;height:48px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.mgr-icon-sched{background:#FDF0E4;color:var(--clay-dark)}
-.mgr-icon-assign{background:#EDE8F8;color:#4A3A80}
+.mgr-icon-sched{background:#FDF0E4;color:var(--clay-dark)}.mgr-icon-assign{background:#EDE8F8;color:#4A3A80}
 .mgr-card-title{font-size:17px;font-weight:500;color:var(--bark);font-family:var(--font-display)}
 .mgr-card-sub{font-size:13px;color:var(--bark-light);margin-top:3px}
 
 /* CALENDAR */
-.cal-wrap{padding:16px 18px}
+.cal-wrap{padding:16px 18px 12px}
 .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .cal-month{font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--bark)}
 .cal-nav-btn{background:var(--sand);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--bark-light)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal-dow{font-size:11px;text-align:center;color:var(--bark-light);font-weight:500;padding:4px 0;letter-spacing:0.04em}
-.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px;cursor:pointer;color:var(--bark);transition:all 0.15s;font-weight:400}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px;cursor:pointer;color:var(--bark);transition:all 0.15s;font-weight:400;position:relative}
 .cal-day:hover{background:var(--sand)}
 .cal-day.today{font-weight:600;color:var(--clay-dark)}
-.cal-day.selected{background:var(--bark);color:var(--white) !important;font-weight:500}
+.cal-day.selected{background:var(--bark);color:var(--white)!important;font-weight:500}
 .cal-day.other-month{color:var(--sand-dark)}
 .cal-day.has-data::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--clay);position:absolute;bottom:3px;left:50%;transform:translateX(-50%)}
-.cal-day{position:relative}
 
 /* SCHEDULING */
-.sched-day-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--sand-mid)}
-.sched-day-title{font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--bark)}
-.add-staff-btn{background:var(--clay);border:none;border-radius:var(--radius-pill);padding:7px 14px;color:var(--white);font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;gap:5px}
-.staff-schedule-row{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--sand-mid);background:var(--cream)}
-.staff-avatar{width:36px;height:36px;border-radius:50%;background:var(--clay-light);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--white);flex-shrink:0}
+.day-panel{border-top:1px solid var(--sand-mid)}
+.day-panel-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--sand);border-bottom:1px solid var(--sand-mid)}
+.day-panel-title{font-family:var(--font-display);font-size:16px;font-weight:500;color:var(--bark)}
+.add-staff-btn{background:var(--clay);border:none;border-radius:var(--radius-pill);padding:6px 13px;color:var(--white);font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;display:flex;align-items:center;gap:5px}
+.staff-schedule-row{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--sand-mid);background:var(--cream)}
+.staff-avatar{width:34px;height:34px;border-radius:50%;background:var(--clay-light);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--white);flex-shrink:0}
 .staff-info{flex:1}
-.staff-name{font-size:15px;font-weight:500;color:var(--bark)}
+.staff-name-text{font-size:15px;font-weight:500;color:var(--bark)}
 .staff-role-badge{font-size:11px;color:var(--bark-light)}
-.time-picker{border:1px solid var(--sand-dark);border-radius:var(--radius-sm);padding:5px 8px;font-size:13px;color:var(--bark);background:var(--cream);font-family:var(--font-body);cursor:pointer}
+.time-picker{border:1px solid var(--sand-dark);border-radius:var(--radius-sm);padding:5px 8px;font-size:13px;color:var(--bark);background:var(--cream);font-family:var(--font-body);cursor:pointer;width:90px}
 .remove-staff-btn{background:none;border:none;color:var(--sand-dark);cursor:pointer;padding:4px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:color 0.15s}
 .remove-staff-btn:active{color:#8B2020}
+.day-empty{padding:20px 18px;font-size:14px;color:var(--bark-light);font-style:italic}
 
 /* ASSIGNMENTS */
-.assign-room-row{padding:14px 18px;border-bottom:1px solid var(--sand-mid);background:var(--cream)}
-.assign-room-name{font-size:15px;font-weight:500;color:var(--bark);margin-bottom:8px}
-.assign-staff-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.assign-staff-chip{display:flex;align-items:center;gap:5px;background:var(--sand);border-radius:var(--radius-pill);padding:4px 10px;font-size:12px;color:var(--bark-light)}
-.assign-staff-chip button{background:none;border:none;cursor:pointer;color:var(--bark-light);font-size:14px;line-height:1;padding:0 0 0 2px}
-.assign-add-select{border:1px solid var(--sand-dark);border-radius:var(--radius-pill);padding:5px 10px;font-size:13px;color:var(--bark-light);background:var(--cream);font-family:var(--font-body);cursor:pointer;max-width:180px}
+.assign-room-row{padding:14px 18px;border-bottom:1px solid var(--sand-mid);cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--cream);transition:background 0.12s}
+.assign-room-row:active{background:var(--sand)}
+.assign-room-info{flex:1}
+.assign-room-name{font-size:15px;font-weight:500;color:var(--bark)}
+.assign-room-sub{font-size:12px;color:var(--bark-light);margin-top:2px}
+.assign-task-section{padding:14px 18px;border-bottom:1px solid var(--sand-mid);background:var(--cream)}
+.assign-task-label{font-size:11px;font-weight:500;color:var(--bark-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.assign-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.assign-chip{display:flex;align-items:center;gap:5px;background:var(--sand);border-radius:var(--radius-pill);padding:5px 10px;font-size:13px;color:var(--bark)}
+.assign-chip button{background:none;border:none;cursor:pointer;color:var(--bark-light);font-size:16px;line-height:1;padding:0 0 0 3px;display:flex;align-items:center}
+.assign-chip button:active{color:#8B2020}
+.assign-add-select{border:1px solid var(--sand-dark);border-radius:var(--radius-pill);padding:6px 12px;font-size:13px;color:var(--bark-light);background:var(--cream);font-family:var(--font-body);cursor:pointer}
+.assign-suggestion{font-size:11px;color:var(--sage);margin-bottom:6px;font-style:italic}
+
+/* LANGUAGE */
+.lang-option{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--sand-mid);cursor:pointer;background:var(--cream);transition:background 0.12s}
+.lang-option:active{background:var(--sand)}
+.lang-name{font-size:16px;font-weight:500;color:var(--bark)}
+.lang-native{font-size:13px;color:var(--bark-light);margin-top:2px}
+.lang-check{color:var(--clay);font-size:20px}
 
 /* MODAL */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .modal-overlay.open{display:flex}
-.modal{background:var(--cream);border-radius:var(--radius) var(--radius) 0 0;width:100%;max-width:430px;padding:24px;max-height:60vh;overflow-y:auto}
+.modal{background:var(--cream);border-radius:var(--radius) var(--radius) 0 0;width:100%;max-width:430px;padding:24px;max-height:65vh;overflow-y:auto}
 .modal-title{font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--bark);margin-bottom:16px}
-.modal-option{padding:13px 0;border-bottom:1px solid var(--sand-mid);cursor:pointer;font-size:15px;color:var(--bark);display:flex;align-items:center;gap:10px;transition:color 0.15s}
+.modal-option{padding:13px 0;border-bottom:1px solid var(--sand-mid);cursor:pointer;font-size:15px;color:var(--bark);display:flex;align-items:center;gap:12px;transition:color 0.15s}
 .modal-option:active{color:var(--clay)}
 .modal-cancel{margin-top:12px;width:100%;padding:13px;background:var(--sand);border:none;border-radius:var(--radius);font-size:15px;color:var(--bark-light);font-family:var(--font-body);cursor:pointer}
 
-/* PLACEHOLDER */
 .placeholder-screen{padding:48px 24px;text-align:center}
 .placeholder-icon{font-size:48px;margin-bottom:16px}
 .placeholder-title{font-family:var(--font-display);font-size:28px;color:var(--bark);margin-bottom:8px}
@@ -244,12 +287,9 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 <!-- SIDE MENU -->
 <div class="menu-overlay" id="menu-overlay" onclick="closeMenu()"></div>
 <div class="side-menu" id="side-menu">
-  <div class="menu-header">
-    <div class="menu-property">Sedona Views</div>
-    <div class="menu-tagline">Housekeeping Operations</div>
-  </div>
+  <div class="menu-header"><div class="menu-property">Sedona Views</div><div class="menu-tagline">Housekeeping Operations</div></div>
   <div class="menu-items">
-    <div class="menu-item active" id="mi-home" onclick="menuNav('rooms')">
+    <div class="menu-item active" id="mi-home" onclick="menuNav('home')">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
       Home
     </div>
@@ -257,12 +297,8 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       My Profile
     </div>
-    <!-- MANAGER SECTION - only visible to managers -->
     <div class="menu-manager-section" id="manager-section">
-      <div class="menu-manager-label">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        Manager
-      </div>
+      <div class="menu-manager-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Manager</div>
       <div class="menu-item" id="mi-manager" onclick="menuNav('manager')">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         Manager Menu
@@ -284,6 +320,10 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       Help & FAQ
     </div>
+    <div class="menu-item" id="mi-language" onclick="menuNav('language')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      Language
+    </div>
     <div class="menu-item" id="mi-settings" onclick="menuNav('settings')">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       Settings
@@ -297,48 +337,64 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
   </div>
 </div>
 
-<!-- MODAL for adding staff -->
+<!-- MODAL -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
   <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-title" id="modal-title">Add Staff Member</div>
+    <div class="modal-title" id="modal-title"></div>
     <div id="modal-body"></div>
     <button class="modal-cancel" onclick="closeModal()">Cancel</button>
   </div>
 </div>
 
-<!-- ROOMS SCREEN -->
-<div id="screen-rooms" class="screen active">
+<!-- ══ HOME SCREEN (whiteboard + rooms toggle) ══ -->
+<div id="screen-home" class="screen active">
   <div class="topbar">
     <div class="topbar-wordmark">Sedona Views</div>
     <div class="topbar-inner">
       <button class="hamburger-btn" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
-      <div class="topbar-title">Rooms</div>
+      <div class="topbar-title" id="home-title">Whiteboard</div>
+      <div class="view-toggle">
+        <button class="vt-btn active" id="vt-wb" onclick="switchHomeView('wb')">Board</button>
+        <button class="vt-btn" id="vt-rooms" onclick="switchHomeView('rooms')">Rooms</button>
+      </div>
     </div>
   </div>
-  <div class="filter-bar">
-    <div class="filter-main">
-      <button class="filter-chip active" id="chip-all" onclick="selectFilter('all',this)">All</button>
-      <button class="filter-chip" id="chip-type" onclick="toggleDropdown('type',this)">Room Type <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
-      <button class="filter-chip" id="chip-res" onclick="toggleDropdown('res',this)">Reservation <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
-      <button class="filter-chip" id="chip-personal" onclick="toggleDropdown('personal',this)">Personal View <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
+
+  <!-- WHITEBOARD VIEW -->
+  <div id="home-wb" style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <div class="wb-date" id="wb-date"></div>
+    <div class="scroll-content">
+      <div class="wb-columns" id="wb-columns"></div>
     </div>
-    <div class="filter-dropdown" id="dd-type">
-      <div class="filter-dropdown-item" onclick="selectFilter('suites',document.getElementById('chip-type'))">Suites</div>
-      <div class="filter-dropdown-item" onclick="selectFilter('upper',document.getElementById('chip-type'))">Upper Cabins</div>
-      <div class="filter-dropdown-item" onclick="selectFilter('lower',document.getElementById('chip-type'))">Lower Cabins & House</div>
-    </div>
-    <div class="filter-dropdown" id="dd-res">
-      <div class="filter-dropdown-item" onclick="selectFilter('res-coci',document.getElementById('chip-res'))">Checkout / Check-ins</div>
-      <div class="filter-dropdown-item" onclick="selectFilter('res-so',document.getElementById('chip-res'))">Stayovers</div>
-      <div class="filter-dropdown-item" onclick="selectFilter('res-co',document.getElementById('chip-res'))">Checkouts</div>
-      <div class="filter-dropdown-item" onclick="selectFilter('res-ci',document.getElementById('chip-res'))">Check-ins</div>
-      <div class="filter-dropdown-item" onclick="selectFilter('res-vacant',document.getElementById('chip-res'))">Vacant</div>
-    </div>
-    <div class="filter-dropdown" id="dd-personal"><div id="personal-staff-list"></div></div>
   </div>
-  <div class="scroll-content">
-    <div class="rooms-date" id="rooms-date"></div>
-    <div id="rooms-list"></div>
+
+  <!-- ROOMS VIEW -->
+  <div id="home-rooms" style="display:none;flex-direction:column;flex:1;min-height:0">
+    <div class="filter-bar">
+      <div class="filter-main">
+        <button class="filter-chip active" id="chip-all" onclick="selectFilter('all',this)">All</button>
+        <button class="filter-chip" id="chip-type" onclick="toggleDropdown('type',this)">Room Type <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
+        <button class="filter-chip" id="chip-res" onclick="toggleDropdown('res',this)">Reservation <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
+        <button class="filter-chip" id="chip-personal" onclick="toggleDropdown('personal',this)">Personal View <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
+      </div>
+      <div class="filter-dropdown" id="dd-type">
+        <div class="filter-dropdown-item" onclick="selectFilter('suites',document.getElementById('chip-type'))">Suites</div>
+        <div class="filter-dropdown-item" onclick="selectFilter('upper',document.getElementById('chip-type'))">Upper Cabins</div>
+        <div class="filter-dropdown-item" onclick="selectFilter('lower',document.getElementById('chip-type'))">Lower Cabins & House</div>
+      </div>
+      <div class="filter-dropdown" id="dd-res">
+        <div class="filter-dropdown-item" onclick="selectFilter('res-coci',document.getElementById('chip-res'))">Checkout / Check-ins</div>
+        <div class="filter-dropdown-item" onclick="selectFilter('res-so',document.getElementById('chip-res'))">Stayovers</div>
+        <div class="filter-dropdown-item" onclick="selectFilter('res-co',document.getElementById('chip-res'))">Checkouts</div>
+        <div class="filter-dropdown-item" onclick="selectFilter('res-ci',document.getElementById('chip-res'))">Check-ins</div>
+        <div class="filter-dropdown-item" onclick="selectFilter('res-vacant',document.getElementById('chip-res'))">Vacant</div>
+      </div>
+      <div class="filter-dropdown" id="dd-personal"><div id="personal-staff-list"></div></div>
+    </div>
+    <div class="scroll-content">
+      <div class="rooms-date" id="rooms-date"></div>
+      <div id="rooms-list"></div>
+    </div>
   </div>
 </div>
 
@@ -398,47 +454,67 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
     <button class="hamburger-btn" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
     <div class="topbar-title">Manager Menu</div>
   </div></div>
-  <div class="scroll-content">
-    <div class="mgr-menu-grid">
-      <div class="mgr-card" onclick="showScreen('screen-scheduling');buildCalendar('scheduling')">
-        <div class="mgr-card-icon mgr-icon-sched"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-        <div><div class="mgr-card-title">Scheduling</div><div class="mgr-card-sub">Manage daily staff schedules & start times</div></div>
-      </div>
-      <div class="mgr-card" onclick="showScreen('screen-assignments');buildCalendar('assignments')">
-        <div class="mgr-card-icon mgr-icon-assign"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <div><div class="mgr-card-title">Assignments</div><div class="mgr-card-sub">Assign staff to rooms by day</div></div>
-      </div>
+  <div class="scroll-content"><div class="mgr-menu-grid">
+    <div class="mgr-card" onclick="openScheduling()">
+      <div class="mgr-card-icon mgr-icon-sched"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div><div class="mgr-card-title">Scheduling</div><div class="mgr-card-sub">Manage daily staff schedules & start times</div></div>
     </div>
-  </div>
+    <div class="mgr-card" onclick="openAssignments()">
+      <div class="mgr-card-icon mgr-icon-assign"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div><div class="mgr-card-title">Assignments</div><div class="mgr-card-sub">Assign staff to rooms by day</div></div>
+    </div>
+  </div></div>
 </div>
 
 <!-- SCHEDULING -->
 <div id="screen-scheduling" class="screen">
   <div class="topbar"><div class="topbar-wordmark">Sedona Views</div><div class="topbar-inner">
-    <button class="hamburger-btn" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
-    <button class="back-btn" onclick="showScreen('screen-manager')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,18 9,12 15,6"/></svg></button>
+    <button class="icon-action-btn cancel" onclick="cancelScheduling()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div class="topbar-title">Scheduling</div>
+    <button class="icon-action-btn confirm" onclick="saveScheduling()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg></button>
   </div></div>
   <div class="scroll-content">
     <div class="cal-wrap" id="sched-cal"></div>
-    <div id="sched-day-content"></div>
+    <div id="sched-day-panel"></div>
   </div>
 </div>
 
 <!-- ASSIGNMENTS -->
 <div id="screen-assignments" class="screen">
   <div class="topbar"><div class="topbar-wordmark">Sedona Views</div><div class="topbar-inner">
-    <button class="hamburger-btn" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
-    <button class="back-btn" onclick="showScreen('screen-manager')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,18 9,12 15,6"/></svg></button>
+    <button class="icon-action-btn cancel" onclick="cancelAssignments()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <div class="topbar-title">Assignments</div>
+    <button class="icon-action-btn confirm" onclick="saveAssignments()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg></button>
   </div></div>
   <div class="scroll-content">
     <div class="cal-wrap" id="assign-cal"></div>
-    <div id="assign-day-content"></div>
+    <div id="assign-day-rooms"></div>
   </div>
 </div>
 
-<!-- PLACEHOLDER SCREENS -->
+<!-- ASSIGNMENT ROOM DETAIL -->
+<div id="screen-assign-room" class="screen">
+  <div class="topbar"><div class="topbar-wordmark">Sedona Views</div><div class="topbar-inner">
+    <button class="back-btn" onclick="showScreen('screen-assignments')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,18 9,12 15,6"/></svg></button>
+    <div><div class="topbar-title" id="assign-room-title"></div><div class="topbar-sub" id="assign-room-sub"></div></div>
+  </div></div>
+  <div class="scroll-content" id="assign-room-content"></div>
+</div>
+
+<!-- LANGUAGE -->
+<div id="screen-language" class="screen">
+  <div class="topbar"><div class="topbar-wordmark">Sedona Views</div><div class="topbar-inner">
+    <button class="hamburger-btn" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="topbar-title">Language</div>
+  </div></div>
+  <div class="scroll-content">
+    <div style="padding:14px 18px;font-size:13px;color:var(--bark-light);border-bottom:1px solid var(--sand-mid)">Select the language for this device.</div>
+    <div class="lang-option" onclick="setLang('en')"><div><div class="lang-name">English</div><div class="lang-native">English</div></div><span class="lang-check" id="lang-check-en">✓</span></div>
+    <div class="lang-option" onclick="setLang('es')"><div><div class="lang-name">Spanish</div><div class="lang-native">Español</div></div><span class="lang-check" id="lang-check-es" style="display:none">✓</span></div>
+  </div>
+</div>
+
+<!-- PLACEHOLDERS -->
 <div id="screen-profile" class="screen"><div class="topbar"><div class="topbar-wordmark">Sedona Views</div><div class="topbar-inner"><button class="hamburger-btn" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="topbar-title">My Profile</div></div></div><div class="scroll-content"><div class="placeholder-screen"><div class="placeholder-icon">👤</div><div class="placeholder-title">Profile</div><div class="placeholder-body">Staff profiles, role settings, and preferences will live here.</div></div></div></div>
 <div id="screen-chat" class="screen"><div class="topbar"><div class="topbar-wordmark">Sedona Views</div><div class="topbar-inner"><button class="hamburger-btn" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="topbar-title">Staff Chat</div></div></div><div class="scroll-content"><div class="placeholder-screen"><div class="placeholder-icon">💬</div><div class="placeholder-title">Staff Chat</div><div class="placeholder-body">Team messaging will integrate with your existing chat system once Jonathan confirms the setup.</div></div></div></div>
 <div id="screen-ai" class="screen"><div class="topbar"><div class="topbar-wordmark">Sedona Views</div><div class="topbar-inner"><button class="hamburger-btn" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="topbar-title">AI Assistant</div></div></div><div class="scroll-content"><div class="placeholder-screen"><div class="placeholder-icon">🤖</div><div class="placeholder-title">AI Assistant</div><div class="placeholder-body">Your AI assistant will answer questions about rooms, tasks, and operations in plain English.</div></div></div></div>
@@ -447,255 +523,267 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 
 </div>
 <script>
-// ── DATA ──
-const TODAY = new Date();
-const TODAYSTR = TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const TODAY=new Date();
+const TODAYSTR=TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const ALL_STAFF=[
+  {name:"Brooks",role:"Manager"},{name:"Nicole",role:"Manager"},{name:"Jonathan",role:"Manager"},
+  {name:"Rachel",role:"Director"},{name:"Michael",role:"Director"},
+  {name:"Nick",role:"Houseman"},{name:"Alex",role:"Houseman"},
+  {name:"Diana",role:"Housekeeper"},{name:"Esperanza",role:"Housekeeper"},
+  {name:"Shelly",role:"Housekeeper"},{name:"Erin",role:"Housekeeper"},
+];
+const CURRENT_USER={name:"Brooks",role:"Manager"};
+const IS_MANAGER=["Manager","Director"].includes(CURRENT_USER.role);
 
-const ALL_STAFF = [
-  {name:"Brooks",   role:"Manager"},
-  {name:"Nicole",   role:"Manager"},
-  {name:"Jonathan", role:"Manager"},
-  {name:"Rachel",   role:"Director"},
-  {name:"Michael",  role:"Director"},
-  {name:"Nick",     role:"Houseman"},
-  {name:"Alex",     role:"Houseman"},
-  {name:"Diana",    role:"Housekeeper"},
-  {name:"Esperanza",role:"Housekeeper"},
-  {name:"Shelly",   role:"Housekeeper"},
-  {name:"Erin",     role:"Housekeeper"},
+const HOT_TUB_ROOMS=[1,2,3,4,5];
+
+const ROOMS=[
+  {id:1, name:"1 — Morning Glory",            type:"Suite",       group:"suites",status:"Checkout/Check-in",staff:["Brooks","Nick"],        holdNote:null,specialNote:"Guest celebrating anniversary — flowers delivered"},
+  {id:2, name:"2 — Memories and Moonbeams",   type:"Suite",       group:"suites",status:"Checkout",          staff:["Brooks","Nick"],        holdNote:null,specialNote:null},
+  {id:3, name:"3 — Sunrise, Sunset",          type:"Suite",       group:"suites",status:"Stayover",          staff:["Nick","Diana"],         holdNote:null,specialNote:null},
+  {id:4, name:"4 — Sweet Dreams",             type:"Suite",       group:"suites",status:"Check-in",          staff:["Brooks"],               holdNote:null,specialNote:null},
+  {id:5, name:"5 — Sedona Serenade",          type:"Suite",       group:"suites",status:"Hold",              staff:[],                       holdNote:"Water damage — maintenance in progress",specialNote:null},
+  {id:6, name:"6 — Rosemary",                type:"Suite",       group:"suites",status:"Stayover",          staff:["Nick","Esperanza"],     holdNote:null,specialNote:null},
+  {id:7, name:"7 — Cathedral Hideaway",       type:"Suite",       group:"suites",status:"Checkout/Check-in",staff:["Brooks","Nick"],        holdNote:null,specialNote:null},
+  {id:11,name:"11 — John Muir",               type:"Upper Cabin", group:"upper", status:"Checkout",          staff:["Diana"],                holdNote:null,specialNote:null},
+  {id:12,name:"12 — Henry David Thoreau",     type:"Upper Cabin", group:"upper", status:"Stayover",          staff:["Nick"],                 holdNote:null,specialNote:null},
+  {id:13,name:"13 — Walt Whitman",            type:"Upper Cabin", group:"upper", status:"Checkout/Check-in",staff:["Brooks","Nick"],        holdNote:null,specialNote:null},
+  {id:14,name:"14 — Phineas Parkhurst Quimby",type:"House",       group:"lower", status:"Check-in",          staff:["Brooks"],               holdNote:null,specialNote:null},
+  {id:15,name:"15 — Laura Ingalls Wilder",    type:"Lower Cabin", group:"lower", status:"Checkout",          staff:["Esperanza"],            holdNote:null,specialNote:null},
+  {id:16,name:"16 — Joseph Campbell",         type:"Lower Cabin", group:"lower", status:"Hold",              staff:[],                       holdNote:"Deep clean in progress — not available today",specialNote:null},
+  {id:17,name:"17 — Rachel Carson",           type:"Lower Cabin", group:"lower", status:"Stayover",          staff:["Nick"],                 holdNote:null,specialNote:null},
+  {id:18,name:"18 — Masuru Emoto",            type:"Lower Cabin", group:"lower", status:"Checkout/Check-in",staff:["Brooks","Diana"],       holdNote:null,specialNote:null},
+  {id:19,name:"19 — Lao Tzu",                type:"Lower Cabin", group:"lower", status:"Vacant",            staff:[],                       holdNote:null,specialNote:null},
 ];
 
-// Current logged-in user (demo: Brooks = Manager)
-const CURRENT_USER = {name:"Brooks", role:"Manager"};
-const IS_MANAGER = ["Manager","Director"].includes(CURRENT_USER.role);
+const PREP_KEYS=["breakfastDishes","roomDishes","linenDrop","laundryPull","bed","towels","trash"];
+const HK_KEYS=["shower","sink","toilet","kitchen","fridge","extras","floors","windows"];
+const CHECK_KEYS=["drawers","cabinets","dishes","toiletries","key","ac"];
 
-const ROOMS = [
-  {id:1, name:"1 — Morning Glory",            type:"Suite",       group:"suites", status:"Checkout/Check-in", staff:["Brooks","Nick"],          holdNote:null, specialNote:"Guest celebrating anniversary — flowers delivered"},
-  {id:2, name:"2 — Memories and Moonbeams",   type:"Suite",       group:"suites", status:"Checkout",          staff:["Brooks","Nick"],          holdNote:null, specialNote:null},
-  {id:3, name:"3 — Sunrise, Sunset",          type:"Suite",       group:"suites", status:"Stayover",          staff:["Nick","Diana"],           holdNote:null, specialNote:null},
-  {id:4, name:"4 — Sweet Dreams",             type:"Suite",       group:"suites", status:"Check-in",          staff:["Brooks"],                 holdNote:null, specialNote:null},
-  {id:5, name:"5 — Sedona Serenade",          type:"Suite",       group:"suites", status:"Hold",              staff:[],                         holdNote:"Water damage — maintenance in progress", specialNote:null},
-  {id:6, name:"6 — Rosemary",                type:"Suite",       group:"suites", status:"Stayover",          staff:["Nick","Esperanza"],       holdNote:null, specialNote:null},
-  {id:7, name:"7 — Cathedral Hideaway",       type:"Suite",       group:"suites", status:"Checkout/Check-in", staff:["Brooks","Nick"],          holdNote:null, specialNote:null},
-  {id:11,name:"11 — John Muir",               type:"Upper Cabin", group:"upper",  status:"Checkout",          staff:["Diana"],                  holdNote:null, specialNote:null},
-  {id:12,name:"12 — Henry David Thoreau",     type:"Upper Cabin", group:"upper",  status:"Stayover",          staff:["Nick"],                   holdNote:null, specialNote:null},
-  {id:13,name:"13 — Walt Whitman",            type:"Upper Cabin", group:"upper",  status:"Checkout/Check-in", staff:["Brooks","Nick"],          holdNote:null, specialNote:null},
-  {id:14,name:"14 — Phineas Parkhurst Quimby",type:"House",       group:"lower",  status:"Check-in",          staff:["Brooks"],                 holdNote:null, specialNote:null},
-  {id:15,name:"15 — Laura Ingalls Wilder",    type:"Lower Cabin", group:"lower",  status:"Checkout",          staff:["Esperanza"],              holdNote:null, specialNote:null},
-  {id:16,name:"16 — Joseph Campbell",         type:"Lower Cabin", group:"lower",  status:"Hold",              staff:[],                         holdNote:"Deep clean in progress — not available today", specialNote:null},
-  {id:17,name:"17 — Rachel Carson",           type:"Lower Cabin", group:"lower",  status:"Stayover",          staff:["Nick"],                   holdNote:null, specialNote:null},
-  {id:18,name:"18 — Masuru Emoto",            type:"Lower Cabin", group:"lower",  status:"Checkout/Check-in", staff:["Brooks","Diana"],         holdNote:null, specialNote:null},
-  {id:19,name:"19 — Lao Tzu",                type:"Lower Cabin", group:"lower",  status:"Vacant",            staff:[],                         holdNote:null, specialNote:null},
-];
-
-const STATE = {};
-ROOMS.forEach(r => {
-  const def = r.type==="Suite" ? "Dining Room" : "Delivery";
-  STATE[r.id] = {
+const STATE={};
+ROOMS.forEach(r=>{
+  const def=r.type==="Suite"?"Dining Room":"Delivery";
+  STATE[r.id]={
     breakfast:{designation:def,notes:"",delivered:false,guestName:"",dietaryRestrictions:false,specialRequests:false},
     prep:{breakfastDishes:false,roomDishes:false,linenDrop:false,laundryPull:false,bed:false,towels:false,trash:false,notes:""},
     hk:{noService:false,shower:false,sink:false,toilet:false,kitchen:false,fridge:false,extras:false,floors:false,windows:false,notes:""},
     check:{drawers:false,cabinets:false,dishes:false,toiletries:false,key:false,ac:false,complete:false,notes:""},
-    vacated:false
+    vacated:false,
+    wb:{hotTub:false,stripped:false,clean:false,audited:false}
   };
 });
 
-// Scheduling & assignments data
-const SCHEDULE = {}; // key: "YYYY-MM-DD" -> [{name, startTime}]
-const ASSIGNMENTS = {}; // key: "YYYY-MM-DD" -> {roomId: [staffNames]}
+// Whiteboard stripped = all prep done; clean = all HK done; audited = check complete
+// But wb flags are also independently settable from whiteboard
+function wbStrippedState(id){return STATE[id].wb.stripped||PREP_KEYS.every(k=>STATE[id].prep[k])}
+function wbCleanState(id){return STATE[id].wb.clean||HK_KEYS.every(k=>STATE[id].hk[k])}
+function wbAuditedState(id){return STATE[id].wb.audited||STATE[id].check.complete}
 
-// Demo: pre-populate today
-const todayKey = dateKey(TODAY);
-SCHEDULE[todayKey] = [
-  {name:"Brooks",    startTime:"08:00"},
-  {name:"Nick",      startTime:"07:30"},
-  {name:"Diana",     startTime:"08:00"},
-  {name:"Esperanza", startTime:"08:00"},
-];
-const assignToday = {};
-ROOMS.forEach(r => { assignToday[r.id] = [...r.staff]; });
-ASSIGNMENTS[todayKey] = assignToday;
+// Scheduling & assignments
+function dateKey(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dateFromKey(k){const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}
+function fmtDate(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
+const todayKey=dateKey(TODAY);
+let SCHEDULE={},ASSIGNMENTS={},scheduleBackup={},assignmentsBackup={};
+SCHEDULE[todayKey]=[{name:"Brooks",startTime:"08:00"},{name:"Nick",startTime:"07:30"},{name:"Diana",startTime:"08:00"},{name:"Esperanza",startTime:"08:00"}];
+const aToday={};ROOMS.forEach(r=>{aToday[r.id]=[...r.staff];});ASSIGNMENTS[todayKey]=aToday;
 
-let currentRoomId = null;
-let activeFilter = 'all';
-let activePersonFilter = null;
-let calMode = 'scheduling';
-let selectedCalDate = {...TODAY};
-let calViewYear = TODAY.getFullYear();
-let calViewMonth = TODAY.getMonth();
-
-function dateKey(d) {
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-function dateFromKey(k) {
-  const [y,m,d] = k.split('-').map(Number);
-  return new Date(y,m-1,d);
-}
+let currentRoomId=null,activeFilter='all',activePersonFilter=null;
+let schedSelectedKey=todayKey,assignSelectedKey=todayKey;
+let calSchedYear=TODAY.getFullYear(),calSchedMonth=TODAY.getMonth();
+let calAssignYear=TODAY.getFullYear(),calAssignMonth=TODAY.getMonth();
+let currentHomeView='wb';
+let currentLang='en';
 
 // ── MENU ──
-function openMenu() {
+function openMenu(){
   document.getElementById('side-menu').classList.add('open');
   document.getElementById('menu-overlay').classList.add('open');
-  // show/hide manager section
-  document.getElementById('manager-section').style.display = IS_MANAGER ? 'block' : 'none';
-  // update footer
-  document.getElementById('menu-user-name').textContent = CURRENT_USER.name;
-  document.getElementById('menu-user-role').textContent = CURRENT_USER.role;
-  document.getElementById('menu-avatar-initials').textContent = CURRENT_USER.name[0];
+  document.getElementById('manager-section').style.display=IS_MANAGER?'block':'none';
 }
-function closeMenu() {
-  document.getElementById('side-menu').classList.remove('open');
-  document.getElementById('menu-overlay').classList.remove('open');
-}
-function menuNav(page) {
+function closeMenu(){document.getElementById('side-menu').classList.remove('open');document.getElementById('menu-overlay').classList.remove('open')}
+function menuNav(page){
   closeMenu();
   document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
-  const mi = document.getElementById('mi-'+(page==='rooms'?'home':page));
+  const key=page==='home'?'home':page;
+  const mi=document.getElementById('mi-'+key);
   if(mi) mi.classList.add('active');
-  showScreen('screen-'+page);
-  if(page==='rooms') buildRoomsList();
+  if(page==='home'){showScreen('screen-home');}
+  else showScreen('screen-'+page);
+}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function goHome(){showScreen('screen-home');if(currentHomeView==='wb')buildWhiteboard();else buildRoomsList()}
+function goBackToRoom(){openRoom(currentRoomId)}
+function openModal(title,body){document.getElementById('modal-title').textContent=title;document.getElementById('modal-body').innerHTML=body;document.getElementById('modal-overlay').classList.add('open')}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open')}
+
+// ── HOME VIEW TOGGLE ──
+function switchHomeView(view){
+  currentHomeView=view;
+  document.getElementById('vt-wb').classList.toggle('active',view==='wb');
+  document.getElementById('vt-rooms').classList.toggle('active',view==='rooms');
+  document.getElementById('home-title').textContent=view==='wb'?'Whiteboard':'Rooms';
+  document.getElementById('home-wb').style.display=view==='wb'?'flex':'none';
+  document.getElementById('home-rooms').style.display=view==='rooms'?'flex':'none';
+  if(view==='wb') buildWhiteboard();
+  else buildRoomsList();
 }
 
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-function goHome() { showScreen('screen-rooms'); buildRoomsList(); }
-function goBackToRoom() { openRoom(currentRoomId); }
+// ── WHITEBOARD ──
+function buildWhiteboard(){
+  document.getElementById('wb-date').textContent=TODAYSTR;
+  const suites=ROOMS.filter(r=>r.group==='suites');
+  const cabins=ROOMS.filter(r=>r.group==='upper'||r.group==='lower');
 
-// ── MODAL ──
-function openModal(title, bodyHTML) {
-  document.getElementById('modal-title').textContent = title;
-  document.getElementById('modal-body').innerHTML = bodyHTML;
-  document.getElementById('modal-overlay').classList.add('open');
+  const shortName=r=>{
+    const parts=r.name.split('—');
+    return parts.length>1?parts[0].trim()+' '+parts[1].trim().substring(0,12):r.name.substring(0,16);
+  };
+  const shortStatus=s=>{
+    const m={'Checkout/Check-in':'CO/CI','Checkout':'CO','Check-in':'CI','Stayover':'Stay','Hold':'Hold','Vacant':'Vacant'};
+    return m[s]||s;
+  };
+  const isMuted=r=>r.status==='Hold'||r.status==='Vacant';
+
+  const wbCheck=(id,field,colorClass)=>{
+    const done=field==='hotTub'?STATE[id].wb.hotTub:field==='stripped'?wbStrippedState(id):field==='clean'?wbCleanState(id):wbAuditedState(id);
+    return`<div class="wb-check${done?' done-'+field:''}" onclick="wbToggle(${id},'${field}')">✓</div>`;
+  };
+
+  let suitesHTML='';
+  suites.forEach(r=>{
+    const hasHT=HOT_TUB_ROOMS.includes(r.id);
+    const muted=isMuted(r);
+    suitesHTML+=`<div class="wb-room-row wb-suites-row${muted?' muted':''}">
+      <div class="wb-cell">${hasHT?wbCheck(r.id,'hotTub','done-ht'):''}</div>
+      <div class="wb-cell name"><div class="wb-room-name">${shortName(r)}</div><div class="wb-room-status">${shortStatus(r.status)}</div></div>
+      <div class="wb-cell">${wbCheck(r.id,'stripped','done-stripped')}</div>
+      <div class="wb-cell">${wbCheck(r.id,'clean','done-clean')}</div>
+      <div class="wb-cell">${wbCheck(r.id,'audited','done-audited')}</div>
+    </div>`;
+  });
+
+  let cabinsHTML='';
+  cabins.forEach(r=>{
+    const muted=isMuted(r);
+    cabinsHTML+=`<div class="wb-room-row wb-cabins-row${muted?' muted':''}">
+      <div class="wb-cell name"><div class="wb-room-name">${shortName(r)}</div><div class="wb-room-status">${shortStatus(r.status)}</div></div>
+      <div class="wb-cell">${wbCheck(r.id,'stripped','done-stripped')}</div>
+      <div class="wb-cell">${wbCheck(r.id,'clean','done-clean')}</div>
+      <div class="wb-cell">${wbCheck(r.id,'audited','done-audited')}</div>
+    </div>`;
+  });
+
+  document.getElementById('wb-columns').innerHTML=`
+    <div class="wb-col">
+      <div class="wb-col-header"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Suites</div>
+      <div class="wb-col-subheader wb-suites-sub">
+        <div class="wb-sh-cell" style="font-size:8px">HT</div>
+        <div class="wb-sh-cell left">Room</div>
+        <div class="wb-sh-cell">Str</div>
+        <div class="wb-sh-cell">Cln</div>
+        <div class="wb-sh-cell">Aud</div>
+      </div>
+      ${suitesHTML}
+    </div>
+    <div class="wb-col">
+      <div class="wb-col-header"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Cabins</div>
+      <div class="wb-col-subheader wb-cabins-sub">
+        <div class="wb-sh-cell left">Room</div>
+        <div class="wb-sh-cell">Str</div>
+        <div class="wb-sh-cell">Cln</div>
+        <div class="wb-sh-cell">Aud</div>
+      </div>
+      ${cabinsHTML}
+    </div>`;
 }
-function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+
+function wbToggle(id,field){
+  if(field==='stripped'){
+    const cur=wbStrippedState(id);
+    STATE[id].wb.stripped=!cur;
+    if(!cur) PREP_KEYS.forEach(k=>STATE[id].prep[k]=true);
+    else{STATE[id].wb.stripped=false;PREP_KEYS.forEach(k=>STATE[id].prep[k]=false);}
+  } else if(field==='clean'){
+    const cur=wbCleanState(id);
+    STATE[id].wb.clean=!cur;
+    if(!cur) HK_KEYS.forEach(k=>STATE[id].hk[k]=true);
+    else{STATE[id].wb.clean=false;HK_KEYS.forEach(k=>STATE[id].hk[k]=false);}
+  } else if(field==='audited'){
+    const cur=wbAuditedState(id);
+    STATE[id].wb.audited=!cur;
+    STATE[id].check.complete=!cur;
+  } else if(field==='hotTub'){
+    STATE[id].wb.hotTub=!STATE[id].wb.hotTub;
+  }
+  buildWhiteboard();
+}
 
 // ── FILTERS ──
-function toggleDropdown(name, chip) {
-  ['type','res','personal'].forEach(d => {
-    if(d!==name){document.getElementById('dd-'+d).classList.remove('open');document.getElementById('chip-'+d).classList.remove('open')}
-  });
+function toggleDropdown(name,chip){
+  ['type','res','personal'].forEach(d=>{if(d!==name){document.getElementById('dd-'+d).classList.remove('open');document.getElementById('chip-'+d).classList.remove('open')}});
   document.getElementById('dd-'+name).classList.toggle('open');
   chip.classList.toggle('open');
-  if(name==='personal' && document.getElementById('dd-personal').classList.contains('open')) buildPersonalList();
+  if(name==='personal'&&document.getElementById('dd-personal').classList.contains('open')) buildPersonalList();
 }
-function buildPersonalList() {
-  const working = (SCHEDULE[todayKey]||[]).map(s=>s.name);
-  const list = working.length ? working : ALL_STAFF.map(s=>s.name);
-  document.getElementById('personal-staff-list').innerHTML = list.map(s =>
-    `<div class="filter-dropdown-item${activePersonFilter===s?' selected':''}" onclick="selectPerson('${s}')">${s}</div>`
-  ).join('');
+function buildPersonalList(){
+  const working=(SCHEDULE[todayKey]||[]).map(s=>s.name);
+  const list=working.length?working:ALL_STAFF.map(s=>s.name);
+  document.getElementById('personal-staff-list').innerHTML=list.map(s=>`<div class="filter-dropdown-item${activePersonFilter===s?' selected':''}" onclick="selectPerson('${s}')">${s}</div>`).join('');
 }
-function selectPerson(name) {
-  activePersonFilter = name; activeFilter = 'personal';
-  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
-  document.getElementById('chip-personal').classList.add('active');
-  document.getElementById('dd-personal').classList.remove('open');
-  document.getElementById('chip-personal').classList.remove('open');
-  buildRoomsList();
-}
-function selectFilter(val, chip) {
-  activeFilter = val; activePersonFilter = null;
-  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
-  chip.classList.add('active');
-  ['type','res','personal'].forEach(d=>{document.getElementById('dd-'+d).classList.remove('open');document.getElementById('chip-'+d).classList.remove('open')});
-  buildRoomsList();
-}
+function selectPerson(name){activePersonFilter=name;activeFilter='personal';document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));document.getElementById('chip-personal').classList.add('active');document.getElementById('dd-personal').classList.remove('open');document.getElementById('chip-personal').classList.remove('open');buildRoomsList()}
+function selectFilter(val,chip){activeFilter=val;activePersonFilter=null;document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));chip.classList.add('active');['type','res','personal'].forEach(d=>{document.getElementById('dd-'+d).classList.remove('open');document.getElementById('chip-'+d).classList.remove('open')});buildRoomsList()}
 
 // ── HELPERS ──
-function sectionsFor(s) {
-  if(s==="Check-in")  return["check"];
-  if(s==="Stayover")  return["breakfast","hk"];
-  if(s==="Hold"||s==="Vacant") return[];
-  return["breakfast","prep","hk","check"];
-}
-function spClass(s) { return{"Checkout/Check-in":"sp-co-ci","Checkout":"sp-co","Check-in":"sp-ci","Stayover":"sp-so","Hold":"sp-hold","Vacant":"sp-vacant"}[s]||"sp-hold"; }
-function badgeClass(t) { return t==="Suite"?"badge-suite":t==="House"?"badge-house":"badge-cabin"; }
-function typeShort(t) { return t==="Suite"?"Su":t==="House"?"Ho":t==="Upper Cabin"?"UC":"LC"; }
+const STATUS_ORDER={"Checkout/Check-in":0,"Checkout":1,"Check-in":2,"Stayover":3,"Vacant":4,"Hold":5};
+function sectionsFor(s){if(s==="Check-in")return["check"];if(s==="Stayover")return["breakfast","hk"];if(s==="Hold"||s==="Vacant")return[];return["breakfast","prep","hk","check"]}
+function spClass(s){return{"Checkout/Check-in":"sp-co-ci","Checkout":"sp-co","Check-in":"sp-ci","Stayover":"sp-so","Hold":"sp-hold","Vacant":"sp-vacant"}[s]||"sp-hold"}
+function badgeClass(t){return t==="Suite"?"badge-suite":t==="House"?"badge-house":"badge-cabin"}
+function typeShort(t){return t==="Suite"?"Su":t==="House"?"Ho":t==="Upper Cabin"?"UC":"LC"}
+function isSectionDone(id,key){const s=STATE[id];if(key==="breakfast")return s.breakfast.designation==="Dining Room"||s.breakfast.delivered;if(key==="prep")return PREP_KEYS.every(k=>s.prep[k]);if(key==="hk")return HK_KEYS.every(k=>s.hk[k]);if(key==="check")return s.check.complete}
+function countOf(arr,obj){return arr.filter(k=>obj[k]).length+"/"+arr.length}
 
-function isSectionDone(id, key) {
-  const s = STATE[id];
-  if(key==="breakfast") {
-    const b = s.breakfast;
-    if(b.designation==="Dining Room") return true; // dining room needs no action
-    return b.delivered;
-  }
-  if(key==="prep") return PREP_KEYS.every(k=>s.prep[k]);
-  if(key==="hk")   return HK_KEYS.every(k=>s.hk[k]);
-  if(key==="check") return s.check.complete;
-}
-
-const PREP_KEYS = ["breakfastDishes","roomDishes","linenDrop","laundryPull","bed","towels","trash"];
-const HK_KEYS   = ["shower","sink","toilet","kitchen","fridge","extras","floors","windows"];
-const CHECK_KEYS = ["drawers","cabinets","dishes","toiletries","key","ac"];
-
-function countOf(arr, obj) { return arr.filter(k=>obj[k]).length+"/"+arr.length; }
-
-const ICONS = {
-  breakfast:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>`,
+const ICONS={
   prep:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
   hk:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>`,
-  check:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>`
+  check:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>`,
+  breakfast:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>`
 };
 
-function progIcons(room) {
-  const secs = sectionsFor(room.status);
-  if(!secs.length) return '';
-  return `<div class="room-progress">${secs.map(k=>`<div class="prog-icon${isSectionDone(room.id,k)?' done-'+k:''}">${ICONS[k]}</div>`).join('')}</div>`;
+function progIcons(room){
+  const secs=sectionsFor(room.status).filter(k=>k!=='breakfast');
+  if(!secs.length) return'';
+  return`<div class="room-progress">${secs.map(k=>`<div class="prog-icon${isSectionDone(room.id,k)?' done-'+k:''}">${ICONS[k]}</div>`).join('')}</div>`;
 }
 
 // ── ROOMS LIST ──
-const STATUS_ORDER = {"Checkout/Check-in":0,"Checkout":1,"Check-in":2,"Stayover":3,"Vacant":4,"Hold":5};
-
-function buildRoomsList() {
-  document.getElementById('rooms-date').textContent = TODAYSTR;
-  let rooms = [...ROOMS];
-  const isResFilter = activeFilter.startsWith('res-');
-
-  // For type filters just show filtered rooms with group partitions
-  if(activeFilter==='suites') rooms = rooms.filter(r=>r.group==='suites');
-  else if(activeFilter==='upper') rooms = rooms.filter(r=>r.group==='upper');
-  else if(activeFilter==='lower') rooms = rooms.filter(r=>r.group==='lower');
-  else if(activeFilter==='personal' && activePersonFilter) rooms = rooms.filter(r=>r.staff.includes(activePersonFilter));
-
-  let html = '';
-
-  if(activeFilter==='all') {
+function buildRoomsList(){
+  document.getElementById('rooms-date').textContent=TODAYSTR;
+  let rooms=[...ROOMS];
+  const isResFilter=activeFilter.startsWith('res-');
+  if(activeFilter==='suites') rooms=rooms.filter(r=>r.group==='suites');
+  else if(activeFilter==='upper') rooms=rooms.filter(r=>r.group==='upper');
+  else if(activeFilter==='lower') rooms=rooms.filter(r=>r.group==='lower');
+  else if(activeFilter==='personal'&&activePersonFilter) rooms=rooms.filter(r=>r.staff.includes(activePersonFilter));
+  let html='';
+  if(activeFilter==='all'){
     const s=rooms.filter(r=>r.group==='suites'),u=rooms.filter(r=>r.group==='upper'),l=rooms.filter(r=>r.group==='lower');
     if(s.length) html+=`<div class="section-partition">Suites</div>${s.map(roomRow).join('')}`;
     if(u.length) html+=`<div class="section-partition">Upper Cabins</div>${u.map(roomRow).join('')}`;
     if(l.length) html+=`<div class="section-partition">Lower Cabins & House</div>${l.map(roomRow).join('')}`;
-  } else if(isResFilter) {
-    // Show ALL rooms, grouped by reservation type, selected type at top
-    const selectedStatus = {
-      'res-coci':"Checkout/Check-in",'res-so':"Stayover",'res-co':"Checkout",
-      'res-ci':"Check-in",'res-vacant':"Vacant"
-    }[activeFilter];
-    const grouped = {};
-    ROOMS.forEach(r=>{ grouped[r.status]=grouped[r.status]||[]; grouped[r.status].push(r); });
-    // selected first, then rest in order
-    const orderedStatuses = Object.keys(grouped).sort((a,b)=>{
-      if(a===selectedStatus) return -1;
-      if(b===selectedStatus) return 1;
-      return (STATUS_ORDER[a]||9)-(STATUS_ORDER[b]||9);
+  } else if(isResFilter){
+    const selectedStatus={'res-coci':"Checkout/Check-in",'res-so':"Stayover",'res-co':"Checkout",'res-ci':"Check-in",'res-vacant':"Vacant"}[activeFilter];
+    const grouped={};ROOMS.forEach(r=>{grouped[r.status]=grouped[r.status]||[];grouped[r.status].push(r);});
+    Object.keys(grouped).sort((a,b)=>{if(a===selectedStatus)return-1;if(b===selectedStatus)return 1;return(STATUS_ORDER[a]||9)-(STATUS_ORDER[b]||9)}).forEach(st=>{
+      html+=`<div class="section-partition${st===selectedStatus?' highlight':''}">${st}</div>${grouped[st].map(roomRow).join('')}`;
     });
-    orderedStatuses.forEach(st => {
-      const isSelected = st===selectedStatus;
-      html += `<div class="section-partition${isSelected?' highlight':''}">${st}</div>${grouped[st].map(roomRow).join('')}`;
-    });
-  } else {
-    html = rooms.map(roomRow).join('');
-  }
-
-  document.getElementById('rooms-list').innerHTML = html || `<div class="empty-state">No rooms match this filter.</div>`;
+  } else { html=rooms.map(roomRow).join(''); }
+  document.getElementById('rooms-list').innerHTML=html||`<div class="empty-state">No rooms match this filter.</div>`;
 }
 
-function roomRow(r) {
-  const b = STATE[r.id].breakfast;
-  const showBreakfastIndicators = sectionsFor(r.status).includes('breakfast') &&
-    (b.dietaryRestrictions || b.specialRequests);
-  return `<div class="room-item" onclick="openRoom(${r.id})">
+function roomRow(r){
+  const b=STATE[r.id].breakfast;
+  return`<div class="room-item" onclick="openRoom(${r.id})">
     <div class="room-type-badge ${badgeClass(r.type)}">${typeShort(r.type)}</div>
     <div class="room-info">
       <div class="room-name">${r.name}</div>
@@ -713,33 +801,24 @@ function roomRow(r) {
 }
 
 // ── ROOM DETAIL ──
-function openRoom(id) {
-  currentRoomId = id;
-  const r = ROOMS.find(x=>x.id===id);
-  document.getElementById('detail-title').textContent = r.name;
-  document.getElementById('detail-sub').textContent = r.status+' · '+r.type;
-  const active = sectionsFor(r.status);
-  const b = STATE[id].breakfast;
-
-  const secs = [
+function openRoom(id){
+  currentRoomId=id;
+  const r=ROOMS.find(x=>x.id===id);
+  document.getElementById('detail-title').textContent=r.name;
+  document.getElementById('detail-sub').textContent=r.status+' · '+r.type;
+  const active=sectionsFor(r.status);
+  const b=STATE[id].breakfast;
+  const secs=[
     {key:"breakfast",label:"Breakfast",cls:"si-breakfast",icon:ICONS.breakfast,
-     sub:()=>{
-       if(b.designation==="Dining Room") return"Dining Room";
-       return b.delivered?'Delivered ✓':b.designation;
-     },
-     indicators:()=> (b.dietaryRestrictions||b.specialRequests)?
-       `<div class="section-indicators">
-         ${b.dietaryRestrictions?`<span class="sec-ind sec-ind-diet">Dietary</span>`:""}
-         ${b.specialRequests?`<span class="sec-ind sec-ind-req">Special Request</span>`:""}
-       </div>`:""
+     sub:()=>{if(b.designation==="Dining Room")return"Dining Room";return b.delivered?'Delivered ✓':b.designation},
+     indicators:()=>(b.dietaryRestrictions||b.specialRequests)?`<div class="section-indicators">${b.dietaryRestrictions?`<span class="sec-ind sec-ind-diet">Dietary</span>`:""}${b.specialRequests?`<span class="sec-ind sec-ind-req">Special Request</span>`:""}</div>`:""
     },
     {key:"prep",label:"Prep",cls:"si-prep",icon:ICONS.prep,sub:()=>countOf(PREP_KEYS,STATE[id].prep),indicators:()=>""},
     {key:"hk",label:"Housekeeping",cls:"si-hk",icon:ICONS.hk,sub:()=>STATE[id].hk.noService?'No service':countOf(HK_KEYS,STATE[id].hk),indicators:()=>""},
     {key:"check",label:"Check",cls:"si-check",icon:ICONS.check,sub:()=>STATE[id].check.complete?'Ready ✓':countOf(CHECK_KEYS,STATE[id].check),indicators:()=>""},
   ];
-
-  const vacated = STATE[id].vacated;
-  document.getElementById('detail-content').innerHTML = `
+  const vacated=STATE[id].vacated;
+  document.getElementById('detail-content').innerHTML=`
     ${r.holdNote?`<div class="hold-banner"><div class="banner-title">⚠ Room on hold</div><div class="banner-body">${r.holdNote}</div></div>`:""}
     ${r.specialNote?`<div class="special-banner"><div class="banner-title">★ Special note</div><div class="banner-body">${r.specialNote}</div></div>`:""}
     <div class="room-detail-header">
@@ -748,369 +827,245 @@ function openRoom(id) {
       <div class="room-detail-staff"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>${r.staff.length?r.staff.join(" & "):"Unassigned"}</div>
     </div>
     <div class="vacated-btn${vacated?' active':''}" onclick="toggleVacated(${id})">
-      <span class="vacated-btn-label">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10,17 15,12 10,7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-        ${vacated?'Guest Has Vacated':'Mark Guest Vacated'}
-      </span>
-      <label class="toggle-wrap" onclick="event.stopPropagation()">
-        <input type="checkbox" ${vacated?"checked":""} onchange="toggleVacated(${id})">
-        <span class="toggle-track"></span>
-      </label>
+      <span class="vacated-btn-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10,17 15,12 10,7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>${vacated?'Guest Has Vacated':'Mark Guest Vacated'}</span>
+      <label class="toggle-wrap" onclick="event.stopPropagation()"><input type="checkbox" ${vacated?"checked":""} onchange="toggleVacated(${id})"><span class="toggle-track"></span></label>
     </div>
     ${!active.length?`<div class="empty-state">${r.status==="Hold"?"Room is on hold.":"Room is vacant."}</div>`:""}
     <div class="section-menu">
       ${secs.filter(s=>active.includes(s.key)).map(s=>`
         <div class="section-item" onclick="openSection('${s.key}')">
           <div class="section-icon ${s.cls}">${s.icon}</div>
-          <div class="section-text">
-            <div class="section-label">${s.label}</div>
-            <div class="section-sublabel">${s.sub()}</div>
-            ${s.indicators()}
-          </div>
+          <div class="section-text"><div class="section-label">${s.label}</div><div class="section-sublabel">${s.sub()}</div>${s.indicators()}</div>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg>
         </div>`).join('')}
     </div>`;
   showScreen('screen-detail');
 }
 
-function toggleVacated(id) {
-  STATE[id].vacated = !STATE[id].vacated;
-  openRoom(id);
-  buildRoomsList();
-}
-
-function openSection(key) {
-  const r = ROOMS.find(x=>x.id===currentRoomId);
-  if(key==="breakfast") buildBreakfast(r);
-  else if(key==="prep") buildPrep(r);
-  else if(key==="hk")   buildHousekeeping(r);
-  else buildCheck(r);
-}
+function toggleVacated(id){STATE[id].vacated=!STATE[id].vacated;openRoom(id);silentRefresh()}
+function openSection(key){const r=ROOMS.find(x=>x.id===currentRoomId);if(key==="breakfast")buildBreakfast(r);else if(key==="prep")buildPrep(r);else if(key==="hk")buildHousekeeping(r);else buildCheck(r)}
 
 // ── BREAKFAST ──
-function buildBreakfast(r) {
-  document.getElementById('breakfast-sub').textContent = r.name;
-  const b = STATE[r.id].breakfast;
-  const showDelivered = b.designation==="Delivery"||b.designation==="Grab and Go";
-  document.getElementById('breakfast-content').innerHTML = `
+function buildBreakfast(r){
+  document.getElementById('breakfast-sub').textContent=r.name;
+  const b=STATE[r.id].breakfast;
+  const showDelivered=b.designation==="Delivery"||b.designation==="Grab and Go";
+  document.getElementById('breakfast-content').innerHTML=`
     <div class="page-body">
-      <div class="field-group">
-        <div class="field-label">Breakfast Designation</div>
-        <div class="desig-display"><span class="desig-name">${b.designation}</span></div>
-        ${showDelivered&&b.delivered?`<div class="desig-delivered">✓ Delivered</div>`:""}
-      </div>
+      <div class="field-group"><div class="field-label">Breakfast Designation</div><div class="desig-display"><span class="desig-name">${b.designation}</span></div>${showDelivered&&b.delivered?`<div class="desig-delivered">✓ Delivered</div>`:""}</div>
       ${b.guestName?`<div class="field-group"><div class="field-label">Guest</div><div class="field-value">${b.guestName}</div></div>`:""}
     </div>
-    <div class="toggle-row">
-      <div><div class="toggle-label">Dietary Restrictions</div><div class="toggle-sub">Guest has dietary needs</div></div>
-      <label class="toggle-wrap"><input type="checkbox" ${b.dietaryRestrictions?"checked":""} onchange="STATE[${r.id}].breakfast.dietaryRestrictions=this.checked;silentRefresh();openRoom(${r.id});buildBreakfast(ROOMS.find(x=>x.id===${r.id}))"><span class="toggle-track"></span></label>
-    </div>
-    <div class="toggle-row">
-      <div><div class="toggle-label">Special Requests</div><div class="toggle-sub">Guest has special requests</div></div>
-      <label class="toggle-wrap"><input type="checkbox" ${b.specialRequests?"checked":""} onchange="STATE[${r.id}].breakfast.specialRequests=this.checked;silentRefresh();openRoom(${r.id});buildBreakfast(ROOMS.find(x=>x.id===${r.id}))"><span class="toggle-track"></span></label>
-    </div>
-    ${showDelivered?`<div class="toggle-row">
-      <span class="toggle-label">Mark as Delivered</span>
-      <label class="toggle-wrap"><input type="checkbox" ${b.delivered?"checked":""} onchange="STATE[${r.id}].breakfast.delivered=this.checked;silentRefresh();buildBreakfast(ROOMS.find(x=>x.id===${r.id}))"><span class="toggle-track"></span></label>
-    </div>`:""}
-    <div class="notes-wrap">
-      <div class="field-label" style="margin-bottom:8px">Notes</div>
-      <textarea class="notes-area" placeholder="Any notes about this guest's breakfast…" onchange="STATE[${r.id}].breakfast.notes=this.value">${b.notes}</textarea>
-    </div>`;
+    <div class="toggle-row"><div><div class="toggle-label">Dietary Restrictions</div><div class="toggle-sub">Guest has dietary needs</div></div><label class="toggle-wrap"><input type="checkbox" ${b.dietaryRestrictions?"checked":""} onchange="STATE[${r.id}].breakfast.dietaryRestrictions=this.checked;silentRefresh();openRoom(${r.id});buildBreakfast(ROOMS.find(x=>x.id===${r.id}))"><span class="toggle-track"></span></label></div>
+    <div class="toggle-row"><div><div class="toggle-label">Special Requests</div><div class="toggle-sub">Guest has special requests</div></div><label class="toggle-wrap"><input type="checkbox" ${b.specialRequests?"checked":""} onchange="STATE[${r.id}].breakfast.specialRequests=this.checked;silentRefresh();openRoom(${r.id});buildBreakfast(ROOMS.find(x=>x.id===${r.id}))"><span class="toggle-track"></span></label></div>
+    ${showDelivered?`<div class="toggle-row"><span class="toggle-label">Mark as Delivered</span><label class="toggle-wrap"><input type="checkbox" ${b.delivered?"checked":""} onchange="STATE[${r.id}].breakfast.delivered=this.checked;silentRefresh();buildBreakfast(ROOMS.find(x=>x.id===${r.id}))"><span class="toggle-track"></span></label></div>`:""}
+    <div class="notes-wrap"><div class="field-label" style="margin-bottom:8px">Notes</div><textarea class="notes-area" placeholder="Any notes about this guest's breakfast…" onchange="STATE[${r.id}].breakfast.notes=this.value">${b.notes}</textarea></div>`;
   showScreen('screen-breakfast');
 }
 
 // ── PREP ──
-function buildPrep(r) {
-  document.getElementById('prep-sub').textContent = r.name;
-  const p = STATE[r.id].prep;
-  const items=[
-    {key:"breakfastDishes",label:"Breakfast Dishes"},
-    {key:"roomDishes",     label:"Room Dishes"},
-    {key:"linenDrop",      label:"Linen Drop"},
-    {key:"laundryPull",    label:"Laundry Pull"},
-    {key:"bed",            label:"Bed(s) Stripped"},
-    {key:"towels",         label:"Towels Pulled"},
-    {key:"trash",          label:"Trash Emptied"},
-  ];
-  const allDone = items.every(i=>p[i.key]);
-  document.getElementById('prep-content').innerHTML = `
-    <button class="mark-all-btn" onclick="markAll('prep',${r.id},PREP_KEYS,buildPrep)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
-      ${allDone?"Unmark All":"Mark All Complete"}</button>
-    <div class="check-list">${items.map(it=>`
-      <div class="check-row${p[it.key]?" checked":""}" id="pr-${it.key}" onclick="toggleItem('prep','${it.key}',${r.id},'pr-${it.key}');silentRefresh()">
-        <div class="check-box">${p[it.key]?"✓":""}</div><span class="check-label">${it.label}</span>
-      </div>`).join('')}</div>
-    <div class="notes-wrap">
-      <div class="field-label" style="margin-bottom:8px">Prep Notes</div>
-      <textarea class="notes-area" placeholder="Anything to flag…" onchange="STATE[${r.id}].prep.notes=this.value">${p.notes}</textarea>
-    </div>`;
+function buildPrep(r){
+  document.getElementById('prep-sub').textContent=r.name;
+  const p=STATE[r.id].prep;
+  const items=[{key:"breakfastDishes",label:"Breakfast Dishes"},{key:"roomDishes",label:"Room Dishes"},{key:"linenDrop",label:"Linen Drop"},{key:"laundryPull",label:"Laundry Pull"},{key:"bed",label:"Bed(s) Stripped"},{key:"towels",label:"Towels Pulled"},{key:"trash",label:"Trash Emptied"}];
+  const allDone=items.every(i=>p[i.key]);
+  document.getElementById('prep-content').innerHTML=`
+    <button class="mark-all-btn" onclick="markAll('prep',${r.id},PREP_KEYS,buildPrep)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>${allDone?"Unmark All":"Mark All Complete"}</button>
+    <div class="check-list">${items.map(it=>`<div class="check-row${p[it.key]?" checked":""}" id="pr-${it.key}" onclick="toggleItem('prep','${it.key}',${r.id},'pr-${it.key}');silentRefresh()"><div class="check-box">${p[it.key]?"✓":""}</div><span class="check-label">${it.label}</span></div>`).join('')}</div>
+    <div class="notes-wrap"><div class="field-label" style="margin-bottom:8px">Prep Notes</div><textarea class="notes-area" placeholder="Anything to flag…" onchange="STATE[${r.id}].prep.notes=this.value">${p.notes}</textarea></div>`;
   showScreen('screen-prep');
 }
 
 // ── HOUSEKEEPING ──
-function buildHousekeeping(r) {
-  document.getElementById('hk-sub').textContent = r.name;
-  const h = STATE[r.id].hk;
-  const isStayover = r.status==="Stayover";
-  const items=[
-    {key:"shower",label:"Shower"},{key:"sink",label:"Sink"},{key:"toilet",label:"Toilet"},
-    {key:"kitchen",label:"Kitchen"},{key:"fridge",label:"Fridge"},
-    {key:"extras",label:"Extras (Robes, Slippers, Blankets)"},
-    {key:"floors",label:"Floors"},{key:"windows",label:"Windows"},
-  ];
-  const allDone = items.every(i=>h[i.key]);
-  document.getElementById('hk-content').innerHTML = `
+function buildHousekeeping(r){
+  document.getElementById('hk-sub').textContent=r.name;
+  const h=STATE[r.id].hk;
+  const isStayover=r.status==="Stayover";
+  const items=[{key:"shower",label:"Shower"},{key:"sink",label:"Sink"},{key:"toilet",label:"Toilet"},{key:"kitchen",label:"Kitchen"},{key:"fridge",label:"Fridge"},{key:"extras",label:"Extras (Robes, Slippers, Blankets)"},{key:"floors",label:"Floors"},{key:"windows",label:"Windows"}];
+  const allDone=items.every(i=>h[i.key]);
+  document.getElementById('hk-content').innerHTML=`
     ${h.noService?`<div class="no-service-banner">⊘ No service requested for this room</div>`:""}
-    ${isStayover?`<div class="toggle-row">
-      <span class="toggle-label">No service requested</span>
-      <label class="toggle-wrap"><input type="checkbox" ${h.noService?"checked":""} onchange="STATE[${r.id}].hk.noService=this.checked;buildHousekeeping(ROOMS.find(x=>x.id===${r.id}))"><span class="toggle-track"></span></label>
-    </div>`:""}
+    ${isStayover?`<div class="toggle-row"><span class="toggle-label">No service requested</span><label class="toggle-wrap"><input type="checkbox" ${h.noService?"checked":""} onchange="STATE[${r.id}].hk.noService=this.checked;buildHousekeeping(ROOMS.find(x=>x.id===${r.id}))"><span class="toggle-track"></span></label></div>`:""}
     <div class="section-divider">Cleaning Checklist</div>
-    <button class="mark-all-btn" onclick="markAll('hk',${r.id},HK_KEYS,buildHousekeeping)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
-      ${allDone?"Unmark All":"Mark All Complete"}</button>
-    <div class="check-list">${items.map(it=>`
-      <div class="check-row${h[it.key]?" checked":""}" id="hk-${it.key}" onclick="toggleItem('hk','${it.key}',${r.id},'hk-${it.key}');checkHKComplete(${r.id})">
-        <div class="check-box">${h[it.key]?"✓":""}</div><span class="check-label">${it.label}</span>
-      </div>`).join('')}</div>
-    <div class="notes-wrap">
-      <div class="field-label" style="margin-bottom:8px">Notes</div>
-      <textarea class="notes-area" placeholder="Issues, delays, anything to flag…" onchange="STATE[${r.id}].hk.notes=this.value">${h.notes}</textarea>
-    </div>`;
+    <button class="mark-all-btn" onclick="markAll('hk',${r.id},HK_KEYS,buildHousekeeping)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>${allDone?"Unmark All":"Mark All Complete"}</button>
+    <div class="check-list">${items.map(it=>`<div class="check-row${h[it.key]?" checked":""}" id="hk-${it.key}" onclick="toggleItem('hk','${it.key}',${r.id},'hk-${it.key}');silentRefresh()"><div class="check-box">${h[it.key]?"✓":""}</div><span class="check-label">${it.label}</span></div>`).join('')}</div>
+    <div class="notes-wrap"><div class="field-label" style="margin-bottom:8px">Notes</div><textarea class="notes-area" placeholder="Issues, delays, anything to flag…" onchange="STATE[${r.id}].hk.notes=this.value">${h.notes}</textarea></div>`;
   showScreen('screen-hk');
 }
 
-function checkHKComplete(id) {
-  silentRefresh();
-  // auto-complete when all items checked
-  if(HK_KEYS.every(k=>STATE[id].hk[k])) {
-    // visual indicator on room detail if user navigates back
-  }
-}
-
 // ── CHECK ──
-function buildCheck(r) {
-  document.getElementById('check-sub').textContent = r.name;
-  const c = STATE[r.id].check;
-  const items=[
-    {key:"drawers",label:"Drawers"},{key:"cabinets",label:"Cabinets"},
-    {key:"dishes",label:"Dishes"},{key:"toiletries",label:"Toiletries"},
-    {key:"key",label:"Key"},{key:"ac",label:"AC"},
-  ];
-  const allDone = items.every(i=>c[i.key]);
-  document.getElementById('check-content').innerHTML = `
-    <button class="mark-all-btn" onclick="markAll('check',${r.id},CHECK_KEYS,buildCheck)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>
-      ${allDone?"Unmark All":"Mark All Complete"}</button>
+function buildCheck(r){
+  document.getElementById('check-sub').textContent=r.name;
+  const c=STATE[r.id].check;
+  const items=[{key:"drawers",label:"Drawers"},{key:"cabinets",label:"Cabinets"},{key:"dishes",label:"Dishes"},{key:"toiletries",label:"Toiletries"},{key:"key",label:"Key"},{key:"ac",label:"AC"}];
+  const allDone=items.every(i=>c[i.key]);
+  document.getElementById('check-content').innerHTML=`
+    <button class="mark-all-btn" onclick="markAll('check',${r.id},CHECK_KEYS,buildCheck)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>${allDone?"Unmark All":"Mark All Complete"}</button>
     <div class="section-divider">Inspection Checklist</div>
-    <div class="check-list">${items.map(it=>`
-      <div class="check-row${c[it.key]?" checked":""}" id="ck-${it.key}" onclick="toggleItem('check','${it.key}',${r.id},'ck-${it.key}');checkCheckComplete(${r.id})">
-        <div class="check-box">${c[it.key]?"✓":""}</div><span class="check-label">${it.label}</span>
-      </div>`).join('')}</div>
+    <div class="check-list">${items.map(it=>`<div class="check-row${c[it.key]?" checked":""}" id="ck-${it.key}" onclick="checkToggleAndAutoComplete('check','${it.key}',${r.id},'ck-${it.key}')"><div class="check-box">${c[it.key]?"✓":""}</div><span class="check-label">${it.label}</span></div>`).join('')}</div>
     <div class="section-divider">Completion</div>
-    <div class="check-list">
-      <div class="check-row${c.complete?" checked":""}" id="ck-complete" onclick="toggleItem('check','complete',${r.id},'ck-complete');silentRefresh()">
-        <div class="check-box">${c.complete?"✓":""}</div><span class="check-label">Room cleared — ready for guest</span>
-      </div>
-    </div>
-    <div class="notes-wrap">
-      <div class="field-label" style="margin-bottom:8px">Check Notes</div>
-      <textarea class="notes-area" placeholder="Issues found, follow-ups needed…" onchange="STATE[${r.id}].check.notes=this.value">${c.notes}</textarea>
-    </div>`;
+    <div class="check-list"><div class="check-row${c.complete?" checked":""}" id="ck-complete" onclick="toggleItem('check','complete',${r.id},'ck-complete');silentRefresh()"><div class="check-box">${c.complete?"✓":""}</div><span class="check-label">Room cleared — ready for guest</span></div></div>
+    <div class="notes-wrap"><div class="field-label" style="margin-bottom:8px">Check Notes</div><textarea class="notes-area" placeholder="Issues found, follow-ups needed…" onchange="STATE[${r.id}].check.notes=this.value">${c.notes}</textarea></div>`;
   showScreen('screen-check');
 }
 
-function checkCheckComplete(id) {
-  if(CHECK_KEYS.every(k=>STATE[id].check[k])) {
-    STATE[id].check.complete = true;
-  }
+function checkToggleAndAutoComplete(section,key,roomId,rowId){
+  toggleItem(section,key,roomId,rowId);
+  if(CHECK_KEYS.every(k=>STATE[roomId].check[k])){STATE[roomId].check.complete=true;const row=document.getElementById('ck-complete');if(row){row.classList.add('checked');row.querySelector('.check-box').textContent='✓';}}
   silentRefresh();
-  // refresh check screen
-  const row = document.getElementById('ck-complete');
-  if(row) { row.classList.toggle('checked', STATE[id].check.complete); row.querySelector('.check-box').textContent=STATE[id].check.complete?'✓':''; }
 }
-
-// ── SHARED ──
-function toggleItem(section, key, roomId, rowId) {
-  STATE[roomId][section][key] = !STATE[roomId][section][key];
-  const row = document.getElementById(rowId);
-  if(!row) return;
-  row.classList.toggle('checked', STATE[roomId][section][key]);
-  row.querySelector('.check-box').textContent = STATE[roomId][section][key]?'✓':'';
+function toggleItem(section,key,roomId,rowId){
+  STATE[roomId][section][key]=!STATE[roomId][section][key];
+  const row=document.getElementById(rowId);if(!row)return;
+  row.classList.toggle('checked',STATE[roomId][section][key]);
+  row.querySelector('.check-box').textContent=STATE[roomId][section][key]?'✓':'';
 }
-function markAll(section, id, keys, rebuildFn) {
-  const allDone = keys.every(k=>STATE[id][section][k]);
+function markAll(section,id,keys,rebuildFn){
+  const allDone=keys.every(k=>STATE[id][section][k]);
   keys.forEach(k=>STATE[id][section][k]=!allDone);
-  rebuildFn(ROOMS.find(x=>x.id===id));
-  silentRefresh();
+  rebuildFn(ROOMS.find(x=>x.id===id));silentRefresh();
 }
-function silentRefresh() { buildRoomsList(); }
+function silentRefresh(){if(currentHomeView==='wb')buildWhiteboard();else buildRoomsList()}
 
 // ── CALENDAR ──
-function buildCalendar(mode) {
-  calMode = mode;
-  calViewYear = TODAY.getFullYear();
-  calViewMonth = TODAY.getMonth();
-  renderCalendar(mode);
-}
-
-function renderCalendar(mode) {
-  const containerId = mode==='scheduling'?'sched-cal':'assign-cal';
-  const el = document.getElementById(containerId);
-  const year = calViewYear, month = calViewMonth;
-  const monthName = new Date(year,month,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
-  const firstDay = new Date(year,month,1).getDay();
-  const daysInMonth = new Date(year,month+1,0).getDate();
-  const todayD = TODAY.getDate(), todayM = TODAY.getMonth(), todayY = TODAY.getFullYear();
-
-  let days = '';
+function renderCal(containerId,year,month,selectedKey,onSelectFn,dataObj){
+  const el=document.getElementById(containerId);
+  const monthName=new Date(year,month,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  const firstDay=new Date(year,month,1).getDay();
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  const todayD=TODAY.getDate(),todayM=TODAY.getMonth(),todayY=TODAY.getFullYear();
+  let days='';
   for(let i=0;i<firstDay;i++) days+=`<div class="cal-day other-month"></div>`;
   for(let d=1;d<=daysInMonth;d++){
-    const key = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const isToday = d===todayD&&month===todayM&&year===todayY;
-    const isSelected = selectedCalDate && dateKey(new Date(selectedCalDate))===key;
-    const hasData = mode==='scheduling'?!!(SCHEDULE[key]&&SCHEDULE[key].length):!!(ASSIGNMENTS[key]);
-    days+=`<div class="cal-day${isToday?' today':''}${isSelected?' selected':''}${hasData?' has-data':''}" onclick="selectCalDay(${year},${month},${d},'${mode}')">${d}</div>`;
+    const key=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday=d===todayD&&month===todayM&&year===todayY;
+    const isSel=selectedKey===key;
+    const hasData=dataObj?!!(dataObj[key]&&(Array.isArray(dataObj[key])?dataObj[key].length:Object.keys(dataObj[key]||{}).length)):false;
+    days+=`<div class="cal-day${isToday?' today':''}${isSel?' selected':''}${hasData?' has-data':''}" onclick="${onSelectFn}('${key}')">${d}</div>`;
   }
-
-  el.innerHTML = `
-    <div class="cal-nav">
-      <button class="cal-nav-btn" onclick="changeCalMonth(-1,'${mode}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,18 9,12 15,6"/></svg></button>
-      <div class="cal-month">${monthName}</div>
-      <button class="cal-nav-btn" onclick="changeCalMonth(1,'${mode}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></button>
-    </div>
-    <div class="cal-grid">
-      ${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div class="cal-dow">${d}</div>`).join('')}
-      ${days}
-    </div>`;
-
-  // auto-select today
-  if(!selectedCalDate || (TODAY.getFullYear()===year && TODAY.getMonth()===month)) {
-    selectCalDay(year, month, todayD, mode);
-  }
+  const modeId=containerId==='sched-cal'?'sched':'assign';
+  el.innerHTML=`
+    <div class="cal-nav"><button class="cal-nav-btn" onclick="calChangeMonth('${modeId}',-1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,18 9,12 15,6"/></svg></button><div class="cal-month">${monthName}</div><button class="cal-nav-btn" onclick="calChangeMonth('${modeId}',1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></button></div>
+    <div class="cal-grid">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div class="cal-dow">${d}</div>`).join('')}${days}</div>`;
 }
-
-function changeCalMonth(dir, mode) {
-  calViewMonth += dir;
-  if(calViewMonth>11){calViewMonth=0;calViewYear++;}
-  if(calViewMonth<0){calViewMonth=11;calViewYear--;}
-  renderCalendar(mode);
-}
-
-function selectCalDay(y, m, d, mode) {
-  selectedCalDate = new Date(y,m,d);
-  renderCalendar(mode);
-  const key = dateKey(selectedCalDate);
-  const label = selectedCalDate.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-  if(mode==='scheduling') renderScheduleDay(key, label);
-  else renderAssignDay(key, label);
+function calChangeMonth(mode,dir){
+  if(mode==='sched'){calSchedMonth+=dir;if(calSchedMonth>11){calSchedMonth=0;calSchedYear++;}if(calSchedMonth<0){calSchedMonth=11;calSchedYear--;}renderCal('sched-cal',calSchedYear,calSchedMonth,schedSelectedKey,'selectSchedDay',SCHEDULE);renderSchedDay(schedSelectedKey);}
+  else{calAssignMonth+=dir;if(calAssignMonth>11){calAssignMonth=0;calAssignYear++;}if(calAssignMonth<0){calAssignMonth=11;calAssignYear--;}renderCal('assign-cal',calAssignYear,calAssignMonth,assignSelectedKey,'selectAssignDay',ASSIGNMENTS);renderAssignRooms(assignSelectedKey);}
 }
 
 // ── SCHEDULING ──
-function renderScheduleDay(key, label) {
-  const staff = SCHEDULE[key] || [];
-  const el = document.getElementById('sched-day-content');
-  el.innerHTML = `
-    <div class="sched-day-header">
-      <div class="sched-day-title">${label}</div>
-      <button class="add-staff-btn" onclick="showAddStaffModal('${key}')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Add Staff
-      </button>
-    </div>
-    ${staff.length===0?`<div class="empty-state">No staff scheduled. Tap Add Staff to begin.</div>`:""}
-    <div id="staff-rows">
-      ${staff.map((s,i)=>{
-        const info = ALL_STAFF.find(x=>x.name===s.name)||{role:'Staff'};
-        return `<div class="staff-schedule-row">
-          <div class="staff-avatar">${s.name[0]}</div>
-          <div class="staff-info">
-            <div class="staff-name">${s.name}</div>
-            <div class="staff-role-badge">${info.role}</div>
-          </div>
-          <input type="time" class="time-picker" value="${s.startTime}" onchange="updateStartTime('${key}',${i},this.value)">
-          <button class="remove-staff-btn" onclick="removeStaff('${key}',${i})" title="Remove">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>`;
-      }).join('')}
+function openScheduling(){scheduleBackup=JSON.parse(JSON.stringify(SCHEDULE));showScreen('screen-scheduling');renderCal('sched-cal',calSchedYear,calSchedMonth,schedSelectedKey,'selectSchedDay',SCHEDULE);renderSchedDay(schedSelectedKey)}
+function selectSchedDay(key){schedSelectedKey=key;renderCal('sched-cal',calSchedYear,calSchedMonth,schedSelectedKey,'selectSchedDay',SCHEDULE);renderSchedDay(key)}
+function renderSchedDay(key){
+  if(!SCHEDULE[key]) SCHEDULE[key]=[];
+  const staff=SCHEDULE[key];const label=fmtDate(dateFromKey(key));
+  document.getElementById('sched-day-panel').innerHTML=`
+    <div class="day-panel"><div class="day-panel-header"><div class="day-panel-title">${label}</div><button class="add-staff-btn" onclick="showAddStaffModal('${key}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Staff</button></div>
+    ${staff.length===0?`<div class="day-empty">No staff scheduled. Tap Add Staff to begin.</div>`:""}
+    ${staff.map((s,i)=>{const info=ALL_STAFF.find(x=>x.name===s.name)||{role:'Staff'};return`<div class="staff-schedule-row"><div class="staff-avatar">${s.name[0]}</div><div class="staff-info"><div class="staff-name-text">${s.name}</div><div class="staff-role-badge">${info.role}</div></div><input type="time" class="time-picker" value="${s.startTime}" onchange="SCHEDULE['${key}'][${i}].startTime=this.value"><button class="remove-staff-btn" onclick="removeSchedStaff('${key}',${i})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>`;}).join('')}
     </div>`;
 }
-
-function showAddStaffModal(key) {
-  const scheduled = (SCHEDULE[key]||[]).map(s=>s.name);
-  const available = ALL_STAFF.filter(s=>!scheduled.includes(s.name));
-  if(!available.length){openModal('Add Staff','<p style="color:var(--bark-light);font-size:14px;padding:8px 0">All staff are already scheduled for this day.</p>');return;}
-  openModal('Add Staff Member',
-    available.map(s=>`<div class="modal-option" onclick="addStaff('${key}','${s.name}')">
-      <div style="width:32px;height:32px;border-radius:50%;background:var(--clay-light);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:white;flex-shrink:0">${s.name[0]}</div>
-      <div><div style="font-weight:500">${s.name}</div><div style="font-size:12px;color:var(--bark-light)">${s.role}</div></div>
-    </div>`).join('')
-  );
+function showAddStaffModal(key){
+  const scheduled=(SCHEDULE[key]||[]).map(s=>s.name);
+  const available=ALL_STAFF.filter(s=>!scheduled.includes(s.name));
+  if(!available.length){openModal('Add Staff','<p style="color:var(--bark-light);font-size:14px;padding:8px 0">All staff are already scheduled.</p>');return;}
+  openModal('Add Staff Member',available.map(s=>`<div class="modal-option" onclick="addSchedStaff('${key}','${s.name}')"><div style="width:32px;height:32px;border-radius:50%;background:var(--clay-light);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:white;flex-shrink:0">${s.name[0]}</div><div><div style="font-weight:500">${s.name}</div><div style="font-size:12px;color:var(--bark-light)">${s.role}</div></div></div>`).join(''));
 }
-
-function addStaff(key, name) {
-  closeModal();
-  if(!SCHEDULE[key]) SCHEDULE[key]=[];
-  SCHEDULE[key].push({name, startTime:"08:00"});
-  renderScheduleDay(key, dateFromKey(key).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
-  renderCalendar('scheduling');
-}
-
-function removeStaff(key, idx) {
-  SCHEDULE[key].splice(idx,1);
-  renderScheduleDay(key, dateFromKey(key).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
-  renderCalendar('scheduling');
-}
-
-function updateStartTime(key, idx, val) {
-  if(SCHEDULE[key]&&SCHEDULE[key][idx]) SCHEDULE[key][idx].startTime=val;
-}
+function addSchedStaff(key,name){closeModal();if(!SCHEDULE[key])SCHEDULE[key]=[];SCHEDULE[key].push({name,startTime:"08:00"});renderCal('sched-cal',calSchedYear,calSchedMonth,schedSelectedKey,'selectSchedDay',SCHEDULE);renderSchedDay(key)}
+function removeSchedStaff(key,idx){SCHEDULE[key].splice(idx,1);renderCal('sched-cal',calSchedYear,calSchedMonth,schedSelectedKey,'selectSchedDay',SCHEDULE);renderSchedDay(key)}
+function cancelScheduling(){SCHEDULE=JSON.parse(JSON.stringify(scheduleBackup));showScreen('screen-manager')}
+function saveScheduling(){showScreen('screen-manager')}
 
 // ── ASSIGNMENTS ──
-function renderAssignDay(key, label) {
-  if(!ASSIGNMENTS[key]) {
-    ASSIGNMENTS[key]={};
-    ROOMS.forEach(r=>{ ASSIGNMENTS[key][r.id]=[]; });
-  }
-  const el = document.getElementById('assign-day-content');
-  el.innerHTML = `
-    <div class="sched-day-header"><div class="sched-day-title">${label}</div></div>
+function openAssignments(){assignmentsBackup=JSON.parse(JSON.stringify(ASSIGNMENTS));showScreen('screen-assignments');renderCal('assign-cal',calAssignYear,calAssignMonth,assignSelectedKey,'selectAssignDay',ASSIGNMENTS);renderAssignRooms(assignSelectedKey)}
+function selectAssignDay(key){assignSelectedKey=key;renderCal('assign-cal',calAssignYear,calAssignMonth,assignSelectedKey,'selectAssignDay',ASSIGNMENTS);renderAssignRooms(key)}
+
+function renderAssignRooms(key){
+  if(!ASSIGNMENTS[key]){ASSIGNMENTS[key]={};ROOMS.forEach(r=>{ASSIGNMENTS[key][r.id]=[];})}
+  const label=fmtDate(dateFromKey(key));
+  const scheduledNames=(SCHEDULE[key]||[]).map(s=>s.name);
+  document.getElementById('assign-day-rooms').innerHTML=`
+    <div class="day-panel-header"><div class="day-panel-title">${label}</div></div>
     ${ROOMS.map(r=>{
-      const assigned = ASSIGNMENTS[key][r.id]||[];
-      const scheduledNames = (SCHEDULE[key]||[]).map(s=>s.name);
-      const available = scheduledNames.filter(n=>!assigned.includes(n));
-      return `<div class="assign-room-row">
-        <div class="assign-room-name">${r.name} <span style="font-size:12px;color:var(--bark-light);font-weight:400">· ${r.status}</span></div>
-        <div class="assign-staff-list" id="asgn-chips-${r.id}">
-          ${assigned.map(n=>`<div class="assign-staff-chip">${n}<button onclick="removeAssignment('${key}',${r.id},'${n}')">×</button></div>`).join('')}
+      const active=sectionsFor(r.status);
+      if(!active.length) return`<div class="assign-room-row" style="opacity:0.4;pointer-events:none"><div class="room-type-badge ${badgeClass(r.type)}" style="width:36px;height:36px;font-size:10px">${typeShort(r.type)}</div><div class="assign-room-info"><div class="assign-room-name">${r.name}</div><div class="assign-room-sub">${r.status} — no tasks</div></div></div>`;
+      // get current assignments
+      const prepAssigned=(ASSIGNMENTS[key][r.id+'_prep']||[]);
+      const hkAssigned=(ASSIGNMENTS[key][r.id+'_hk']||[]);
+      // auto-suggest if empty
+      const housemen=scheduledNames.filter(n=>{const s=ALL_STAFF.find(x=>x.name===n);return s&&s.role==='Houseman'});
+      const housekeepers=scheduledNames.filter(n=>{const s=ALL_STAFF.find(x=>x.name===n);return s&&s.role==='Housekeeper'});
+      const prepSuggestion=prepAssigned.length===0&&housemen.length>0?`<div class="assign-suggestion">Suggested: ${housemen[0]}</div>`:'';
+      const hkSuggestion=hkAssigned.length===0&&housekeepers.length>0?`<div class="assign-suggestion">Suggested: ${housekeepers[0]}</div>`:'';
+      const prepDisplay=prepAssigned.length?prepAssigned[0]:(housemen[0]||'');
+      const hkDisplay=hkAssigned.length?hkAssigned[0]:(housekeepers[0]||'');
+      return`<div class="assign-room-row" onclick="openAssignRoom(${r.id},'${key}')">
+        <div class="room-type-badge ${badgeClass(r.type)}" style="width:36px;height:36px;font-size:10px">${typeShort(r.type)}</div>
+        <div class="assign-room-info">
+          <div class="assign-room-name">${r.name}</div>
+          <div class="assign-room-sub">${r.status}</div>
+          <div class="assign-room-sub">${active.includes('prep')?`Prep: ${prepDisplay||'—'}  `:''}${active.includes('hk')?`HK: ${hkDisplay||'—'}`:''}${active.includes('check')&&!active.includes('prep')?' Check only':''}</div>
         </div>
-        ${available.length?`<select class="assign-add-select" onchange="addAssignment('${key}',${r.id},this)">
-          <option value="">+ Add staff…</option>
-          ${available.map(n=>`<option value="${n}">${n}</option>`).join('')}
-        </select>`:`<span style="font-size:12px;color:var(--sand-dark)">All scheduled staff assigned</span>`}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg>
       </div>`;
     }).join('')}`;
 }
 
-function addAssignment(key, roomId, sel) {
-  const name = sel.value; if(!name) return;
-  if(!ASSIGNMENTS[key][roomId]) ASSIGNMENTS[key][roomId]=[];
-  ASSIGNMENTS[key][roomId].push(name);
-  sel.value="";
-  renderAssignDay(key, dateFromKey(key).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
+function openAssignRoom(roomId,dk){
+  const r=ROOMS.find(x=>x.id===roomId);
+  document.getElementById('assign-room-title').textContent=r.name;
+  document.getElementById('assign-room-sub').textContent=r.status;
+  const active=sectionsFor(r.status);
+  if(!ASSIGNMENTS[dk]) ASSIGNMENTS[dk]={};
+  const scheduledNames=(SCHEDULE[dk]||[]).map(s=>s.name);
+  const housemen=scheduledNames.filter(n=>{const s=ALL_STAFF.find(x=>x.name===n);return s&&s.role==='Houseman'});
+  const housekeepers=scheduledNames.filter(n=>{const s=ALL_STAFF.find(x=>x.name===n);return s&&s.role==='Housekeeper'});
+
+  // Only prep and hk get assigned; one person each
+  const taskDefs=[];
+  if(active.includes('prep')) taskDefs.push({key:'prep',label:'Prep',pool:scheduledNames,suggested:housemen[0]||null,single:true});
+  if(active.includes('hk')) taskDefs.push({key:'hk',label:'Housekeeping',pool:scheduledNames,suggested:housekeepers[0]||null,single:true});
+
+  const renderTask=(def)=>{
+    const taskKey=roomId+'_'+def.key;
+    const assigned=(ASSIGNMENTS[dk][taskKey]||[]);
+    const effectiveAssigned=assigned.length?assigned[0]:def.suggested;
+    const available=def.pool.filter(n=>n!==effectiveAssigned);
+    return`<div class="assign-task-section">
+      <div class="assign-task-label">${def.label}</div>
+      ${def.suggested&&!assigned.length?`<div class="assign-suggestion">Auto-suggested based on role</div>`:''}
+      <div class="assign-chips" id="achips-${def.key}">
+        ${effectiveAssigned?`<div class="assign-chip">${effectiveAssigned}<button onclick="clearAssignTask('${dk}',${roomId},'${def.key}')">×</button></div>`:''}
+      </div>
+      ${!effectiveAssigned&&available.length?`<select class="assign-add-select" onchange="setAssignTask('${dk}',${roomId},'${def.key}',this)"><option value="">Assign staff…</option>${available.map(n=>`<option value="${n}">${n}</option>`).join('')}</select>`:''}
+      ${effectiveAssigned&&available.length?`<select class="assign-add-select" onchange="setAssignTask('${dk}',${roomId},'${def.key}',this)"><option value="">Change…</option>${available.map(n=>`<option value="${n}">${n}</option>`).join('')}</select>`:''}
+    </div>`;
+  };
+
+  document.getElementById('assign-room-content').innerHTML=
+    (!active.length?`<div class="empty-state">${r.status==="Hold"?"Room on hold.":"Room vacant."}</div>`:'')+
+    taskDefs.map(renderTask).join('')+
+    (active.includes('breakfast')?`<div class="assign-task-section"><div class="assign-task-label">Breakfast</div><div style="font-size:13px;color:var(--bark-light);padding:4px 0">Assigned from schedule — no selection needed.</div></div>`:'')+
+    (active.includes('check')?`<div class="assign-task-section"><div class="assign-task-label">Check / Audit</div><div style="font-size:13px;color:var(--bark-light);padding:4px 0">Assigned from schedule — no selection needed.</div></div>`:'');
+  showScreen('screen-assign-room');
 }
 
-function removeAssignment(key, roomId, name) {
-  ASSIGNMENTS[key][roomId] = (ASSIGNMENTS[key][roomId]||[]).filter(n=>n!==name);
-  renderAssignDay(key, dateFromKey(key).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
+function setAssignTask(dk,roomId,taskKey,sel){
+  const name=sel.value;if(!name)return;
+  ASSIGNMENTS[dk][roomId+'_'+taskKey]=[name];
+  sel.value="";openAssignRoom(roomId,dk);
 }
+function clearAssignTask(dk,roomId,taskKey){
+  ASSIGNMENTS[dk][roomId+'_'+taskKey]=[];openAssignRoom(roomId,dk);
+}
+function cancelAssignments(){ASSIGNMENTS=JSON.parse(JSON.stringify(assignmentsBackup));showScreen('screen-manager')}
+function saveAssignments(){showScreen('screen-manager')}
+
+// ── LANGUAGE ──
+function setLang(lang){currentLang=lang;document.getElementById('lang-check-en').style.display=lang==='en'?'':'none';document.getElementById('lang-check-es').style.display=lang==='es'?'':'none'}
 
 // ── INIT ──
-document.getElementById('manager-section').style.display = IS_MANAGER ? 'block' : 'none';
-buildRoomsList();
+document.getElementById('manager-section').style.display=IS_MANAGER?'block':'none';
+buildWhiteboard();
 </script>
 </body>
 </html>
