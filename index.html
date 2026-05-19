@@ -279,6 +279,21 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
 .placeholder-title{font-family:var(--font-display);font-size:28px;color:var(--bark);margin-bottom:8px}
 .placeholder-body{font-size:14px;color:var(--bark-light);line-height:1.6}
 .empty-state{padding:40px 18px;text-align:center;color:var(--bark-light);font-size:14px;font-style:italic}
+
+/* ROOM INFO EDITOR */
+.ri-room-row{padding:14px 18px;border-bottom:1px solid var(--sand-mid);cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--cream);transition:background 0.12s}
+.ri-room-row:active{background:var(--sand)}
+.ri-room-info{flex:1}
+.ri-room-name{font-size:15px;font-weight:500;color:var(--bark)}
+.ri-room-meta{font-size:12px;color:var(--bark-light);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.ri-field-row{padding:14px 18px;border-bottom:1px solid var(--sand-mid);background:var(--cream)}
+.ri-field-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--bark-light);font-weight:500;margin-bottom:8px}
+.ri-select{width:100%;border:1px solid var(--sand-dark);border-radius:var(--radius-sm);padding:10px 12px;font-size:15px;color:var(--bark);background:var(--cream);font-family:var(--font-body);cursor:pointer;appearance:none;-webkit-appearance:none}
+.ri-input{width:100%;border:1px solid var(--sand-dark);border-radius:var(--radius-sm);padding:10px 12px;font-size:15px;color:var(--bark);background:var(--cream);font-family:var(--font-body);outline:none;transition:border-color 0.15s}
+.ri-input:focus{border-color:var(--clay)}
+.ri-textarea{width:100%;border:1px solid var(--sand-dark);border-radius:var(--radius-sm);padding:10px 12px;font-size:14px;color:var(--bark);background:var(--cream);font-family:var(--font-body);resize:none;min-height:70px;outline:none;line-height:1.5;transition:border-color 0.15s}
+.ri-textarea:focus{border-color:var(--clay)}
+.ri-section-header{padding:10px 18px 6px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--bark-light);font-weight:500;background:var(--sand);border-top:1px solid var(--sand-mid);border-bottom:1px solid var(--sand-mid)}
 </style>
 </head>
 <body>
@@ -463,7 +478,31 @@ html,body{height:100%;background:var(--sand);font-family:var(--font-body);color:
       <div class="mgr-card-icon mgr-icon-assign"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
       <div><div class="mgr-card-title">Assignments</div><div class="mgr-card-sub">Assign staff to rooms by day</div></div>
     </div>
+    <div class="mgr-card" onclick="openRoomInfo()">
+      <div class="mgr-card-icon" style="background:#E8F2EA;color:#2A5C32"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+      <div><div class="mgr-card-title">Room Info</div><div class="mgr-card-sub">Edit reservation status, guest names &amp; breakfast</div></div>
+    </div>
   </div></div>
+</div>
+
+<!-- ROOM INFO -->
+<div id="screen-roominfo" class="screen">
+  <div class="topbar"><div class="topbar-wordmark">Sedona Views</div><div class="topbar-inner">
+    <button class="icon-action-btn cancel" onclick="cancelRoomInfo()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="topbar-title">Room Info</div>
+    <button class="icon-action-btn confirm" onclick="saveRoomInfo()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg></button>
+  </div></div>
+  <div class="scroll-content" id="roominfo-list"></div>
+</div>
+
+<!-- ROOM INFO EDIT -->
+<div id="screen-roominfo-edit" class="screen">
+  <div class="topbar"><div class="topbar-wordmark">Sedona Views</div><div class="topbar-inner">
+    <button class="back-btn" onclick="showScreen('screen-roominfo')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,18 9,12 15,6"/></svg></button>
+    <div><div class="topbar-title" id="ri-edit-title"></div><div class="topbar-sub">Edit Room Info</div></div>
+    <button class="icon-action-btn confirm" onclick="saveRoomEdit()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg></button>
+  </div></div>
+  <div class="scroll-content" id="roominfo-edit-content"></div>
 </div>
 
 <!-- SCHEDULING -->
@@ -635,17 +674,21 @@ function buildWhiteboard(){
   const suites=ROOMS.filter(r=>r.group==='suites');
   const cabins=ROOMS.filter(r=>r.group==='upper'||r.group==='lower');
 
-  const shortName=r=>{
-    const parts=r.name.split('—');
-    return parts.length>1?parts[0].trim()+' '+parts[1].trim().substring(0,12):r.name.substring(0,16);
-  };
-  const shortStatus=s=>{
-    const m={'Checkout/Check-in':'CO/CI','Checkout':'CO','Check-in':'CI','Stayover':'Stay','Hold':'Hold','Vacant':'Vacant'};
-    return m[s]||s;
+  const roomNum=r=>r.name.split('—')[0].trim().replace(/[^0-9]/g,'');
+  const roomShortName=r=>{const parts=r.name.split('—');return parts.length>1?parts[1].trim():r.name};
+  const wbStatus=r=>{
+    const s=r.status;
+    if(s==='Checkout/Check-in') return'CO/CI';
+    if(s==='Checkout') return'CO/--';
+    if(s==='Check-in') return'--/CI';
+    if(s==='Stayover') return'Stay';
+    if(s==='Hold') return'Hold';
+    if(s==='Vacant') return'Vacant';
+    return s;
   };
   const isMuted=r=>r.status==='Hold'||r.status==='Vacant';
 
-  const wbCheck=(id,field,colorClass)=>{
+  const wbCheck=(id,field)=>{
     const done=field==='hotTub'?STATE[id].wb.hotTub:field==='stripped'?wbStrippedState(id):field==='clean'?wbCleanState(id):wbAuditedState(id);
     return`<div class="wb-check${done?' done-'+field:''}" onclick="wbToggle(${id},'${field}')">✓</div>`;
   };
@@ -655,11 +698,11 @@ function buildWhiteboard(){
     const hasHT=HOT_TUB_ROOMS.includes(r.id);
     const muted=isMuted(r);
     suitesHTML+=`<div class="wb-room-row wb-suites-row${muted?' muted':''}">
-      <div class="wb-cell">${hasHT?wbCheck(r.id,'hotTub','done-ht'):''}</div>
-      <div class="wb-cell name"><div class="wb-room-name">${shortName(r)}</div><div class="wb-room-status">${shortStatus(r.status)}</div></div>
-      <div class="wb-cell">${wbCheck(r.id,'stripped','done-stripped')}</div>
-      <div class="wb-cell">${wbCheck(r.id,'clean','done-clean')}</div>
-      <div class="wb-cell">${wbCheck(r.id,'audited','done-audited')}</div>
+      <div class="wb-cell">${hasHT?wbCheck(r.id,'hotTub'):''}</div>
+      <div class="wb-cell name"><div class="wb-room-name">${roomNum(r)}. ${wbStatus(r)}</div><div class="wb-room-status">${roomShortName(r)}</div></div>
+      <div class="wb-cell">${wbCheck(r.id,'stripped')}</div>
+      <div class="wb-cell">${wbCheck(r.id,'clean')}</div>
+      <div class="wb-cell">${wbCheck(r.id,'audited')}</div>
     </div>`;
   });
 
@@ -667,10 +710,10 @@ function buildWhiteboard(){
   cabins.forEach(r=>{
     const muted=isMuted(r);
     cabinsHTML+=`<div class="wb-room-row wb-cabins-row${muted?' muted':''}">
-      <div class="wb-cell name"><div class="wb-room-name">${shortName(r)}</div><div class="wb-room-status">${shortStatus(r.status)}</div></div>
-      <div class="wb-cell">${wbCheck(r.id,'stripped','done-stripped')}</div>
-      <div class="wb-cell">${wbCheck(r.id,'clean','done-clean')}</div>
-      <div class="wb-cell">${wbCheck(r.id,'audited','done-audited')}</div>
+      <div class="wb-cell name"><div class="wb-room-name">${roomNum(r)}. ${wbStatus(r)}</div><div class="wb-room-status">${roomShortName(r)}</div></div>
+      <div class="wb-cell">${wbCheck(r.id,'stripped')}</div>
+      <div class="wb-cell">${wbCheck(r.id,'clean')}</div>
+      <div class="wb-cell">${wbCheck(r.id,'audited')}</div>
     </div>`;
   });
 
@@ -1062,6 +1105,157 @@ function saveAssignments(){showScreen('screen-manager')}
 
 // ── LANGUAGE ──
 function setLang(lang){currentLang=lang;document.getElementById('lang-check-en').style.display=lang==='en'?'':'none';document.getElementById('lang-check-es').style.display=lang==='es'?'':'none'}
+
+// ── ROOM INFO ──
+let roomInfoBackup={};
+
+function openRoomInfo(){
+  // deep copy current room data for cancel
+  roomInfoBackup={};
+  ROOMS.forEach(r=>{
+    roomInfoBackup[r.id]={
+      status:r.status,
+      staff:[...r.staff],
+      holdNote:r.holdNote,
+      specialNote:r.specialNote,
+      breakfast:{...STATE[r.id].breakfast}
+    };
+  });
+  buildRoomInfoList();
+  showScreen('screen-roominfo');
+}
+
+function buildRoomInfoList(){
+  const groups=[
+    {label:'Suites',rooms:ROOMS.filter(r=>r.group==='suites')},
+    {label:'Upper Cabins',rooms:ROOMS.filter(r=>r.group==='upper')},
+    {label:'Lower Cabins & House',rooms:ROOMS.filter(r=>r.group==='lower')},
+  ];
+  let html='';
+  groups.forEach(g=>{
+    html+=`<div class="ri-section-header">${g.label}</div>`;
+    g.rooms.forEach(r=>{
+      const b=STATE[r.id].breakfast;
+      html+=`<div class="ri-room-row" onclick="openRoomEdit(${r.id})">
+        <div class="room-type-badge ${badgeClass(r.type)}" style="width:38px;height:38px;font-size:10px">${typeShort(r.type)}</div>
+        <div class="ri-room-info">
+          <div class="ri-room-name">${r.name}</div>
+          <div class="ri-room-meta">
+            <span class="status-pill ${spClass(r.status)}" style="font-size:10px;padding:1px 7px">${r.status}</span>
+            ${b.guestName?`<span>${b.guestName}</span>`:'<span style="color:var(--sand-dark)">No guest name</span>'}
+            <span>${b.designation}</span>
+          </div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg>
+      </div>`;
+    });
+  });
+  document.getElementById('roominfo-list').innerHTML=html;
+}
+
+let editingRoomId=null;
+
+function openRoomEdit(id){
+  editingRoomId=id;
+  const r=ROOMS.find(x=>x.id===id);
+  const b=STATE[id].breakfast;
+  document.getElementById('ri-edit-title').textContent=r.name;
+
+  const statuses=["Checkout/Check-in","Checkout","Check-in","Stayover","Hold","Vacant"];
+  const designations=["Dining Room","Delivery","Grab and Go","No Breakfast"];
+
+  document.getElementById('roominfo-edit-content').innerHTML=`
+    <div class="ri-section-header">Reservation</div>
+    <div class="ri-field-row">
+      <div class="ri-field-label">Reservation Status</div>
+      <select class="ri-select" id="ri-status">
+        ${statuses.map(s=>`<option value="${s}"${r.status===s?' selected':''}>${s}</option>`).join('')}
+      </select>
+    </div>
+    <div class="ri-field-row">
+      <div class="ri-field-label">Guest Name</div>
+      <input class="ri-input" id="ri-guestname" type="text" placeholder="Guest last name or party name…" value="${b.guestName||''}">
+    </div>
+
+    <div class="ri-section-header">Breakfast</div>
+    <div class="ri-field-row">
+      <div class="ri-field-label">Breakfast Designation</div>
+      <select class="ri-select" id="ri-breakfast">
+        ${designations.map(d=>`<option value="${d}"${b.designation===d?' selected':''}>${d}</option>`).join('')}
+      </select>
+    </div>
+    <div class="ri-field-row">
+      <div class="ri-field-label">Dietary Restrictions</div>
+      <div class="toggle-row" style="padding:0;border:none;background:transparent">
+        <span class="toggle-label" style="font-size:14px">Guest has dietary needs</span>
+        <label class="toggle-wrap"><input type="checkbox" id="ri-dietary" ${b.dietaryRestrictions?'checked':''}><span class="toggle-track"></span></label>
+      </div>
+    </div>
+    <div class="ri-field-row">
+      <div class="ri-field-label">Special Requests</div>
+      <div class="toggle-row" style="padding:0;border:none;background:transparent">
+        <span class="toggle-label" style="font-size:14px">Guest has special requests</span>
+        <label class="toggle-wrap"><input type="checkbox" id="ri-requests" ${b.specialRequests?'checked':''}><span class="toggle-track"></span></label>
+      </div>
+    </div>
+    <div class="ri-field-row">
+      <div class="ri-field-label">Breakfast Notes</div>
+      <textarea class="ri-textarea" id="ri-bfnotes" placeholder="Dietary details, timing, preferences…">${b.notes||''}</textarea>
+    </div>
+
+    <div class="ri-section-header">Room Notes</div>
+    <div class="ri-field-row">
+      <div class="ri-field-label">Hold Note</div>
+      <input class="ri-input" id="ri-holdnote" type="text" placeholder="Reason room is on hold…" value="${r.holdNote||''}">
+    </div>
+    <div class="ri-field-row">
+      <div class="ri-field-label">Special Note</div>
+      <input class="ri-input" id="ri-specialnote" type="text" placeholder="Special room or guest info…" value="${r.specialNote||''}">
+    </div>
+  `;
+  showScreen('screen-roominfo-edit');
+}
+
+function saveRoomEdit(){
+  if(editingRoomId===null) return;
+  const r=ROOMS.find(x=>x.id===editingRoomId);
+
+  const newStatus=document.getElementById('ri-status').value;
+  r.status=newStatus;
+  r.holdNote=document.getElementById('ri-holdnote').value.trim()||null;
+  r.specialNote=document.getElementById('ri-specialnote').value.trim()||null;
+
+  const b=STATE[editingRoomId].breakfast;
+  b.guestName=document.getElementById('ri-guestname').value.trim();
+  b.designation=document.getElementById('ri-breakfast').value;
+  b.dietaryRestrictions=document.getElementById('ri-dietary').checked;
+  b.specialRequests=document.getElementById('ri-requests').checked;
+  b.notes=document.getElementById('ri-bfnotes').value.trim();
+
+  buildRoomInfoList();
+  silentRefresh();
+  showScreen('screen-roominfo');
+}
+
+function cancelRoomInfo(){
+  // restore backup
+  ROOMS.forEach(r=>{
+    const bk=roomInfoBackup[r.id];
+    if(!bk) return;
+    r.status=bk.status;
+    r.staff=bk.staff;
+    r.holdNote=bk.holdNote;
+    r.specialNote=bk.specialNote;
+    Object.assign(STATE[r.id].breakfast,bk.breakfast);
+  });
+  silentRefresh();
+  showScreen('screen-manager');
+}
+
+function saveRoomInfo(){
+  silentRefresh();
+  showScreen('screen-manager');
+}
 
 // ── INIT ──
 document.getElementById('manager-section').style.display=IS_MANAGER?'block':'none';
